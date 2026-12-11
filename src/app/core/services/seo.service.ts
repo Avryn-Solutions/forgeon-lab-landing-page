@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
@@ -7,6 +8,7 @@ import { CatalogService } from './catalog.service';
 @Injectable({ providedIn: 'root' })
 export class SeoService {
   private readonly router = inject(Router);
+  private readonly document = inject(DOCUMENT);
   private readonly meta = inject(Meta);
   private readonly catalog = inject(CatalogService);
 
@@ -15,7 +17,7 @@ export class SeoService {
   }
 
   private update(): void {
-    const path = this.router.url.split('?')[0];
+    const path = this.router.url.split(/[?#]/)[0];
     const pages: Record<string, [string, string]> = {
       '/': ['ForgeonLab | Peças feitas com cuidado', 'Miniaturas, presentes e peças personalizadas feitas com cuidado. Conte sua ideia à ForgeonLab. Enviamos para todo o Brasil.'],
       '/loja': ['Loja | ForgeonLab', 'Conheça miniaturas, chaveiros, presentes e peças personalizadas da ForgeonLab. Envio para todo o Brasil.'],
@@ -28,6 +30,14 @@ export class SeoService {
     const [title, description] = product
       ? [`${product.name} | ForgeonLab`, product.shortDescription]
       : (pages[path] ?? pages['/']);
+    let canonical = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = this.document.createElement('link');
+      canonical.rel = 'canonical';
+      this.document.head.appendChild(canonical);
+    }
+    canonical.href = new URL(path, 'https://forgeonlab.com.br').href;
+    this.meta.updateTag({ name: 'robots', content: path === '/carrinho' ? 'noindex, follow' : 'index, follow' });
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
