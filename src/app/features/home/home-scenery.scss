@@ -52,14 +52,14 @@
 }
 @keyframes sweep {
   from {
-    stroke-dashoffset: 440;
+    transform: rotate(-125deg);
     opacity: 0;
   }
   40% {
     opacity: 1;
   }
   to {
-    stroke-dashoffset: 0;
+    transform: rotate(0);
     opacity: 0.55;
   }
 }

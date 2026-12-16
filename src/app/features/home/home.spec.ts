@@ -1,9 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Home } from './home';
 
 describe('Character introduction', () => {
+  afterEach(() => vi.restoreAllMocks());
+
   it('pauses the scene and resumes all animations when replaying', async () => {
     await TestBed.configureTestingModule({
       imports: [Home],
@@ -35,25 +37,37 @@ describe('Character introduction', () => {
     expect(art.classList.contains('motion-paused')).toBe(true);
   });
 
-  it('responds to mouse movement only while the scene is playing', () => {
+  it('applies the latest mouse position once per frame and ignores touches and pauses', () => {
     TestBed.configureTestingModule({ imports: [Home], providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(Home);
     fixture.detectChanges();
     const scene: HTMLElement = fixture.nativeElement.querySelector('.hero-art');
-    vi.spyOn(scene, 'getBoundingClientRect').mockReturnValue(new DOMRect(10, 20, 200, 100));
-    const move = (pointerType: string) =>
-      scene.dispatchEvent(
-        new PointerEvent('pointermove', { pointerType, clientX: 160, clientY: 45 }),
-      );
+    const bounds = vi
+      .spyOn(scene, 'getBoundingClientRect')
+      .mockReturnValue(new DOMRect(10, 20, 200, 100));
+    const schedule = vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(55);
+    const cancel = vi.spyOn(window, 'cancelAnimationFrame');
+    const move = (pointerType: string, clientX = 160) =>
+      scene.dispatchEvent(new PointerEvent('pointermove', { pointerType, clientX, clientY: 45 }));
 
     move('touch');
-    expect(scene.style.getPropertyValue('--x')).toBe('');
+    expect(schedule).not.toHaveBeenCalled();
+    move('mouse', 110);
     move('mouse');
+    expect(schedule).toHaveBeenCalledOnce();
+    expect(bounds).not.toHaveBeenCalled();
+    schedule.mock.calls[0][0](100);
+    expect(bounds).toHaveBeenCalledOnce();
     expect(scene.style.getPropertyValue('--x')).toBe('4.5px');
     expect(scene.style.getPropertyValue('--y')).toBe('-3.5px');
-    scene.dispatchEvent(new PointerEvent('pointerleave'));
-    fixture.componentInstance.motionPaused.set(true);
     move('mouse');
+    expect(schedule).toHaveBeenCalledTimes(2);
+    scene.dispatchEvent(new PointerEvent('pointerleave'));
+    expect(cancel).toHaveBeenCalledWith(55);
+    fixture.componentInstance.motionPaused.set(true);
+    schedule.mockClear();
+    move('mouse');
+    expect(schedule).not.toHaveBeenCalled();
     expect(scene.style.getPropertyValue('--x')).toBe('');
     expect(scene.style.getPropertyValue('--y')).toBe('');
   });

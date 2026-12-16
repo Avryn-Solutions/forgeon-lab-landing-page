@@ -18,11 +18,14 @@ Acesse `http://localhost:4200`. Para gerar a versão estática, use `pnpm build`
 - Substituir as imagens conceituais restantes em `public/products/` por fotos autorizadas de produtos reais.
 - Confirmar nomes, preços, prazos e opções em `src/app/data/products.ts`.
 - Acrescentar novos projetos ao portfólio com fotos reais e descrições confirmadas pela marca.
-- Definir `SITE_URL` com o domínio final para gerar `sitemap.xml` e a referência no `robots.txt` durante o build.
 
-## Vercel
+## Publicação e busca
 
-`vercel.json` configura build, pasta de saída e fallback de rotas da SPA. A variável `SITE_URL=https://seu-dominio` permite gerar um sitemap com o domínio oficial. Se ela não estiver definida, o script tenta usar `VERCEL_PROJECT_PRODUCTION_URL`; se ambas estiverem ausentes, o build continua sem sitemap.
+O domínio oficial é [forgeonlab.com.br](https://forgeonlab.com.br/). O webhook do GitHub aciona o Coolify em pushes na `main`. A Vercel tem uma publicação separada. O proxy do domínio redireciona `www` para HTTPS sem `www`. O Nginx do contêiner serve o HTML pré-renderizado, redireciona os caminhos antigos e responde 404 para URLs inexistentes.
+
+Os títulos e descrições ficam em `src/app/app.routes.ts` e no catálogo. O build gera o [sitemap](https://forgeonlab.com.br/sitemap.xml) a partir das rotas pré-renderizadas e o referencia no `robots.txt`. O carrinho é pessoal e fica fora da busca. Preserve o arquivo de verificação do Search Console em `public/`.
+
+Depois de `pnpm build`, rode `pnpm check:seo` para verificar o HTML sem JavaScript, links internos, títulos, URLs canônicas, indexação, sitemap, imagens e dados da organização. Ao publicar, confira o domínio oficial e inspecione as páginas modificadas no Search Console.
 
 ## Arquitetura
 

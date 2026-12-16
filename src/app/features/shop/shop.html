@@ -2,8 +2,8 @@
   <div class="feature-shell">
     <header class="feature-intro">
       <span class="eyebrow">Catálogo / ForgeonLab</span>
-      <h1>Encontre uma peça<br>com a sua cara.</h1>
-      <p>Conheça ideias de miniaturas, chaveiros, presentes e peças decorativas. Podemos adaptar cada projeto ao que você imagina. Entregamos para todo o Brasil.</p>
+      <h1>Peças em 3D<br>do seu jeito.</h1>
+      <p>Escolha uma miniatura, um chaveiro ou um objeto de decoração. Você pode personalizar o modelo e combinar os detalhes com a gente pelo WhatsApp.</p>
     </header>
     <div class="shop-toolbar" aria-label="Filtros de produtos">
       <div class="category-list" aria-label="Categorias">
@@ -22,7 +22,7 @@
       <div class="product-grid">
         @for (product of filtered(); track product.id) {
           <a class="product-card" [routerLink]="['/produto', product.slug]" [attr.aria-label]="'Ver ' + product.name">
-            <div class="product-image"><img [src]="product.images[0]" [alt]="product.imageDescriptions?.[0] || product.name" [style.object-fit]="product.imageType === 'photo' ? 'contain' : 'cover'" loading="lazy" />@if (product.badge) { <span class="product-badge">{{ product.badge }}</span> }</div>
+            <div class="product-image"><img [src]="product.coverImage ?? product.images[0]" [alt]="product.imageDescriptions?.[0] || product.name" [style.object-fit]="product.imageType === 'photo' ? 'contain' : 'cover'" loading="lazy" />@if (product.badge) { <span class="product-badge">{{ product.badge }}</span> }</div>
             <div class="product-meta"><span>{{ categoryName(product.category) }}</span><span aria-hidden="true">↗</span></div>
             <h2>{{ product.name }}</h2>
             <p>{{ product.shortDescription }}</p>

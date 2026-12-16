@@ -1,0 +1,91 @@
+@use '../feature' as *;
+@include intro('guaru');
+
+.feature-intro .button-primary,
+.invitation .button-primary {
+  margin-top: 1.5rem;
+}
+h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+h3 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+}
+p,
+blockquote {
+  color: #564667;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.65;
+  margin: 0.8rem 0 0.45rem;
+}
+p a,
+footer a {
+  font-weight: 850;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  color: var(--forgeon-purple-dark);
+}
+.references,
+.example,
+.details {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(2.3rem, 5vw, 5rem);
+}
+.references {
+  border-top: 1px solid #e6d9f5;
+  margin-top: 1rem;
+}
+.references section + section {
+  border-top: 1px solid #e6d9f5;
+  padding-top: 2rem;
+  margin-top: 1.4rem;
+}
+.example {
+  background: var(--forgeon-lilac);
+  border-radius: 2rem;
+  align-items: center;
+  padding: clamp(1.25rem, 4vw, 4rem);
+}
+.example img {
+  width: 100%;
+  height: auto;
+  max-width: 23rem;
+  border-radius: 1.35rem;
+  margin-inline: auto;
+}
+blockquote {
+  margin-block: 1.5rem 0.65rem;
+  border-left: 4px solid var(--forgeon-purple-light);
+  color: var(--forgeon-ink);
+  padding-left: 1.25rem;
+  font-weight: 800;
+}
+.details h3 {
+  margin-top: 2rem;
+}
+.details p:first-child {
+  margin-top: 0;
+}
+.invitation {
+  @include invitation;
+  margin-bottom: 2rem;
+}
+footer {
+  padding-bottom: 3.5rem;
+  max-width: 41rem;
+}
+footer p {
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+}
+@media (min-width: 760px) {
+  .references,
+  .example,
+  .details {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+}

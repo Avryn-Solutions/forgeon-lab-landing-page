@@ -2,7 +2,7 @@
 <header class="site-header" (keydown.escape)="dismissMenu(menu)" (focusout)="onFocusOut($event)">
   <div class="header-inner wrap">
     <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="ForgeonLab, início">
-      <img src="/favicon.ico" alt="" width="56" height="56" />
+      <img src="/forgeonlab.webp" alt="" width="56" height="56" />
       <span>Forgeon<b>Lab</b></span>
     </a>
     <div class="header-actions">
@@ -42,6 +42,13 @@
         >Início</a
       >
       <a
+        routerLink="/impressao-3d"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="closeMenu()"
+        >Impressão 3D</a
+      >
+      <a
         routerLink="/loja"
         routerLinkActive="active"
         ariaCurrentWhenActive="page"
@@ -78,12 +85,15 @@
   <div class="wrap footer-grid">
     <div>
       <a class="brand footer-brand" routerLink="/"
-        ><img src="/favicon.ico" alt="" width="50" height="50" /><span>Forgeon<b>Lab</b></span></a
+        ><img src="/forgeonlab.webp" alt="" width="50" height="50" /><span
+          >Forgeon<b>Lab</b></span
+        ></a
       >
       <p>Chaveiros, miniaturas e brindes personalizados em 3D.</p>
     </div>
     <div>
-      <strong>Explore</strong><a routerLink="/loja">Loja</a><a routerLink="/portfolio">Portfólio</a
+      <strong>Explore</strong><a routerLink="/impressao-3d">Guia de impressão 3D</a
+      ><a routerLink="/loja">Loja</a><a routerLink="/portfolio">Portfólio</a
       ><a routerLink="/sobre">Sobre a ForgeonLab</a>
     </div>
     <div>

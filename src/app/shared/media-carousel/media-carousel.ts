@@ -35,7 +35,7 @@ export class MediaCarousel {
       ...product.images.map((src, index) => ({
         type: 'image',
         src,
-        thumbnail: src,
+        thumbnail: product.thumbnailSources?.[index] ?? src,
         description:
           product.imageDescriptions?.[index] ||
           product.name + (product.imageType === 'photo' ? '' : ' — imagem conceitual'),

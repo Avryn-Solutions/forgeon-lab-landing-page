@@ -49,26 +49,22 @@
       class="hero-art"
       #arrival
       [class.motion-paused]="motionPaused()"
-      (pointermove)="followPointer($event)"
-      (pointerleave)="centerScene()"
       role="img"
       aria-label="Guaru com sua varinha de estrela, o robô Disquete e o pinguim Pingy saltam por um portal roxo."
     >
       <div class="portal">
-        <svg viewBox="0 0 640 540">
-          <ellipse
-            class="streak"
-            transform="rotate(-24 320 287)"
-            cx="320"
-            cy="287"
-            rx="222"
-            ry="181"
-            fill="none"
-            stroke="white"
-            stroke-linecap="round"
-            stroke-width="5"
-            stroke-dasharray="75 270 15 80"
-          />
+        <svg viewBox="0 0 640 540" aria-hidden="true">
+          <g transform="translate(320 287) rotate(-24) scale(1 .8153)">
+            <circle
+              class="streak"
+              r="222"
+              fill="none"
+              stroke="white"
+              stroke-linecap="round"
+              stroke-width="5.5"
+              stroke-dasharray="82 297 16 88"
+            />
+          </g>
         </svg>
       </div>
       <div class="hero-actor guaru">
@@ -76,6 +72,8 @@
           <img
             fetchpriority="high"
             src="/characters/guaru.webp"
+            [attr.srcset]="mascotSrcset.guaru"
+            sizes="(max-width: 740px) min(53vw - 21px, 25svh, 236px), min(27.2vw, 382px)"
             alt=""
             width="1200"
             height="1200"
@@ -83,10 +81,24 @@
         </div>
       </div>
       <div class="hero-actor disquete">
-        <img src="/characters/disquete.webp" alt="" width="1200" height="1200" />
+        <img
+          src="/characters/disquete.webp"
+          [attr.srcset]="mascotSrcset.disquete"
+          sizes="(max-width: 740px) min(42vw - 17px, 20svh, 185px), min(21.3vw, 300px)"
+          alt=""
+          width="1200"
+          height="1200"
+        />
       </div>
       <div class="hero-actor pingy">
-        <img src="/characters/pingy.webp" alt="" width="1200" height="1200" />
+        <img
+          src="/characters/pingy.webp"
+          [attr.srcset]="mascotSrcset.pingy"
+          sizes="(max-width: 740px) min(42vw - 17px, 20svh, 185px), min(21.3vw, 300px)"
+          alt=""
+          width="1200"
+          height="1200"
+        />
       </div>
       <svg class="flourish" viewBox="0 0 640 540" aria-hidden="true">
         <defs>
@@ -165,7 +177,7 @@
       <a class="featured-item reveal" [routerLink]="['/produto', product.slug]">
         <div class="featured-image">
           <img
-            [src]="product.images[0]"
+            [src]="product.coverImage ?? product.images[0]"
             [alt]="product.imageDescriptions?.[0] || product.name + ' — imagem conceitual'"
             loading="lazy"
           />
@@ -227,7 +239,7 @@
 }
 
 <section class="section process-section wrap">
-  <h2>Como <em>funciona?</em></h2>
+  <h2>Como pedir uma <em>impressão 3D?</em></h2>
   <ol class="steps">
     <li class="reveal">
       <h3>Conte a sua ideia</h3>
@@ -246,6 +258,9 @@
       <p>Enviamos de São Paulo para todo o Brasil, com o frete combinado no pedido.</p>
     </li>
   </ol>
+  <a class="text-link" routerLink="/impressao-3d">
+    Veja como preparar a foto, a arte ou o arquivo 3D <span aria-hidden="true">→</span>
+  </a>
 </section>
 
 <section class="closing section">
@@ -260,9 +275,11 @@
     </div>
     <a class="mascots reveal" routerLink="/sobre">
       <span>
-        @for (character of ['disquete', 'guaru', 'pingy']; track character) {
+        @for (character of mascots; track character) {
           <img
             [src]="'/characters/' + character + '.webp'"
+            [attr.srcset]="mascotSrcset[character]"
+            sizes="auto, (max-width: 740px) min(34vw, 136px), min(15vw, 200px)"
             width="200"
             height="200"
             alt=""

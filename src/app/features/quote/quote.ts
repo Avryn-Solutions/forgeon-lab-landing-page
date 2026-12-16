@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { QuoteRequest } from '../../core/models/quote';
 import { WhatsAppService } from '../../core/services/whatsapp.service';
 
@@ -13,12 +13,39 @@ import { WhatsAppService } from '../../core/services/whatsapp.service';
 })
 export class Quote {
   private readonly whatsApp = inject(WhatsAppService);
-  readonly projectTypes = ['Impressão de arquivo pronto', 'Produto personalizado', 'Pet personalizado', 'Miniatura', 'Brinde', 'Projeto para empresa', 'Outro'];
+  private readonly preset = inject(ActivatedRoute).snapshot.queryParamMap.get('tipo');
+  private readonly initialType = new Map([
+    ['arquivo', 'Impressão de arquivo pronto'],
+    ['pet', 'Pet personalizado'],
+    ['brinde', 'Brinde'],
+  ]).get(this.preset ?? '');
+  readonly projectTypes = [
+    'Impressão de arquivo pronto',
+    'Produto personalizado',
+    'Pet personalizado',
+    'Miniatura',
+    'Brinde',
+    'Projeto para empresa',
+    'Outro',
+  ];
   readonly fileTypes = ['STL', '3MF', 'OBJ', 'STEP', 'ZIP', 'PNG', 'JPG', 'PDF', 'Outro'];
-  request: QuoteRequest = { name: '', projectType: '', description: '', quantity: 1, dimensions: '', color: '', deadline: '', hasFile: false, fileType: '' };
+  request: QuoteRequest = {
+    name: '',
+    projectType: this.initialType ?? '',
+    description: '',
+    quantity: 1,
+    dimensions: '',
+    color: '',
+    deadline: '',
+    hasFile: this.preset === 'arquivo',
+    fileType: '',
+  };
 
   submit(form: NgForm): void {
-    if (form.invalid) { form.control.markAllAsTouched(); return; }
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      return;
+    }
     window.open(this.whatsApp.quoteUrl(this.request), '_blank', 'noopener,noreferrer');
   }
 }

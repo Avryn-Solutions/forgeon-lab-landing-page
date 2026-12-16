@@ -130,6 +130,13 @@ h3 {
 .process-section h2 {
   text-align: center;
 }
+.process-section > .text-link {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin: 2rem auto 0;
+  width: fit-content;
+}
 .steps {
   list-style: none;
   display: grid;

@@ -3,5 +3,9 @@
   "outputDirectory": "dist/forgeonlab/browser",
   "framework": null,
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/servicos", "destination": "/impressao-3d", "permanent": true },
+    { "source": "/contato", "destination": "/orcamento", "permanent": true }
+  ],
   "trailingSlash": false
 }

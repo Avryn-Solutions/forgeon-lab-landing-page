@@ -22,6 +22,8 @@ export interface Product {
   priceType: PriceType;
   category: string;
   images: string[];
+  coverImage?: string;
+  thumbnailSources?: string[];
   imageType?: 'photo' | 'concept';
   imageDescriptions?: string[];
   video?: { src: string; poster: string; description: string };

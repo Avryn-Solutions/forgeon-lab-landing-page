@@ -13,6 +13,14 @@ import { RouterLink } from '@angular/router';
 import { MediaCarousel } from '../../shared/media-carousel/media-carousel';
 import { CatalogService } from '../../core/services/catalog.service';
 
+function mascotSources(name: string) {
+  const base = '/characters/' + name;
+  return [384, 512, 768]
+    .map((width) => `${base}-${width}.webp ${width}w`)
+    .concat(`${base}.webp 1200w`)
+    .join(', ');
+}
+
 @Component({
   selector: 'app-home',
   imports: [RouterLink, CurrencyPipe, MediaCarousel],
@@ -24,6 +32,12 @@ export class Home {
   private readonly catalog = inject(CatalogService);
   readonly featured = this.catalog.getFeaturedProducts();
   readonly pet = this.catalog.getProductBySlug('pet-personalizado');
+  readonly mascots = ['disquete', 'guaru', 'pingy'] as const;
+  readonly mascotSrcset = {
+    guaru: mascotSources('guaru'),
+    disquete: mascotSources('disquete'),
+    pingy: mascotSources('pingy'),
+  };
 
   readonly motionPaused = signal(false);
   private readonly scene = viewChild.required<ElementRef<HTMLElement>>('arrival');
@@ -32,6 +46,7 @@ export class Home {
   constructor() {
     afterNextRender(() => {
       const element = this.scene().nativeElement;
+      this.bindParallax(element);
       if (typeof IntersectionObserver === 'undefined') return;
 
       const observer = new IntersectionObserver(([entry]) => {
@@ -51,19 +66,40 @@ export class Home {
     });
   }
 
-  followPointer(event: PointerEvent): void {
-    if (event.pointerType !== 'mouse' || this.motionPaused()) return;
-    const scene = this.scene().nativeElement;
-    const bounds = scene.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    scene.style.setProperty('--x', `${x * 18}px`);
-    scene.style.setProperty('--y', `${y * 14}px`);
-  }
+  // This visual effect only changes CSS. Avoid triggering Angular for every pointer event.
+  private bindParallax(scene: HTMLElement): void {
+    let frame: number | undefined;
+    let cursorX = 0;
+    let cursorY = 0;
 
-  centerScene(): void {
-    const scene = this.scene().nativeElement;
-    scene.style.removeProperty('--x');
-    scene.style.removeProperty('--y');
+    const draw = () => {
+      frame = undefined;
+      if (this.motionPaused()) return;
+      const bounds = scene.getBoundingClientRect();
+      const x = (cursorX - bounds.left) / bounds.width - 0.5;
+      const y = (cursorY - bounds.top) / bounds.height - 0.5;
+      scene.style.setProperty('--x', `${x * 18}px`);
+      scene.style.setProperty('--y', `${y * 14}px`);
+    };
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || this.motionPaused()) return;
+      cursorX = event.clientX;
+      cursorY = event.clientY;
+      frame ??= requestAnimationFrame(draw);
+    };
+    const reset = () => {
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      frame = undefined;
+      scene.style.removeProperty('--x');
+      scene.style.removeProperty('--y');
+    };
+
+    scene.addEventListener('pointermove', move, { passive: true });
+    scene.addEventListener('pointerleave', reset);
+    this.destroyRef.onDestroy(() => {
+      reset();
+      scene.removeEventListener('pointermove', move);
+      scene.removeEventListener('pointerleave', reset);
+    });
   }
 }

@@ -1,0 +1,125 @@
+<article class="feature-page">
+  <div class="feature-shell">
+    <header class="feature-intro">
+      <span class="eyebrow">Guia da ForgeonLab</span>
+      <h1>Como encomendar uma impressão 3D?</h1>
+      <p>
+        Você pode começar com uma foto do seu pet, a arte de um chaveiro ou um modelo pronto para
+        imprimir. Veja o que enviar em cada caso para a gente calcular o orçamento.
+      </p>
+      <a class="button-primary" routerLink="/orcamento"
+        >Pedir orçamento
+        <svg class="icon arrow" aria-hidden="true"><use href="/icons.svg#arrow" /></svg
+      ></a>
+    </header>
+
+    <section class="references">
+      <div>
+        <h2>O que você já tem?</h2>
+        <p>
+          Em todos os casos, diga a quantidade, o tamanho aproximado e quando precisa receber as
+          peças.
+        </p>
+      </div>
+      <div>
+        <section>
+          <h3>Uma foto</h3>
+          <p>
+            Para uma <a routerLink="/produto/pet-personalizado">miniatura de pet</a>, escolha fotos
+            de frente, de perfil e de costas, de preferência com luz natural. Mostre a pose, as
+            manchas do pelo e os acessórios que quer reproduzir.
+          </p>
+          <a class="text-link" routerLink="/orcamento" [queryParams]="{ tipo: 'pet' }"
+            >Pedir uma miniatura <span aria-hidden="true">→</span></a
+          >
+        </section>
+        <section>
+          <h3>Um desenho ou logotipo</h3>
+          <p>
+            Envie a arte em PNG, JPG ou PDF. Para um
+            <a routerLink="/produto/chaveiro-personalizado">chaveiro personalizado</a>, indique a
+            largura desejada e onde deve ficar a argola. Se for um
+            <a routerLink="/produto/brindes-para-marcas">brinde para um evento</a>, avise se os
+            nomes mudam de uma peça para outra.
+          </p>
+          <a class="text-link" routerLink="/orcamento" [queryParams]="{ tipo: 'brinde' }"
+            >Orçar brindes <span aria-hidden="true">→</span></a
+          >
+        </section>
+        <section>
+          <h3>Um arquivo 3D</h3>
+          <p>
+            Recebemos arquivos STL, 3MF, OBJ e STEP para avaliação. Informe uma medida real da peça,
+            como a altura em centímetros, para conferirmos a escala. Se houver partes separadas,
+            diga quantas cópias de cada uma você precisa.
+          </p>
+          <a class="text-link" routerLink="/orcamento" [queryParams]="{ tipo: 'arquivo' }"
+            >Orçar um arquivo pronto <span aria-hidden="true">→</span></a
+          >
+        </section>
+      </div>
+    </section>
+
+    <section class="example">
+      <img
+        src="/products/pets/vida-loka-768.webp"
+        loading="lazy"
+        width="384"
+        height="512"
+        alt="Miniatura de Vida Loka com colete azul, gravata vermelha e o nome na base preta."
+      />
+      <div>
+        <span class="eyebrow">Peça produzida</span>
+        <h2>Da foto à miniatura do Vida Loka</h2>
+        <p>
+          Na foto da peça, repare no colete e na gravata. Para pedir algo parecido, você pode
+          escrever assim no orçamento.
+        </p>
+        <blockquote>
+          “Quero uma miniatura de 10 cm do meu cachorro sentado, com o colete azul e a gravata
+          vermelha. Queria o nome dele em letras brancas na base preta.”
+        </blockquote>
+        <a class="text-link" routerLink="/portfolio"
+          >Ver mais fotos e o vídeo do Boomer <span aria-hidden="true">→</span></a
+        >
+      </div>
+    </section>
+
+    <section class="details">
+      <h2>Quanto custa imprimir em 3D?</h2>
+      <div>
+        <p>
+          O valor depende da modelagem, do tamanho, da quantidade de material e do acabamento. Uma
+          miniatura feita a partir de fotos precisa de um modelo digital. Se você já tem o arquivo,
+          avaliamos se ele pode ser impresso no tamanho desejado.
+        </p>
+        <p>
+          Para comparar opções, veja os valores de referência na <a routerLink="/loja">loja</a>. No
+          orçamento, confirme se o valor inclui a modelagem, a base e as variações de cor ou nome.
+        </p>
+        <h3>Como combinar a entrega?</h3>
+        <p>
+          Enviamos de São Paulo para todo o Brasil. Informe o CEP e, se for um presente ou evento, a
+          data em que precisa ter a peça em mãos. Combinamos o prazo de produção e o frete antes da
+          confirmação.
+        </p>
+      </div>
+    </section>
+
+    <aside class="invitation">
+      <h2>Vamos avaliar a sua ideia?</h2>
+      <p>
+        Preencha o pedido e revise a mensagem no WhatsApp. É lá que você anexa a foto, o desenho ou
+        o arquivo 3D.
+      </p>
+      <a class="button-primary" routerLink="/orcamento">Pedir orçamento</a>
+    </aside>
+    <footer>
+      <a routerLink="/sobre" rel="author">Equipe ForgeonLab</a>
+      <p>
+        Trabalhamos com modelagem e impressão 3D de miniaturas, chaveiros e brindes personalizados
+        em São Paulo.
+      </p>
+    </footer>
+  </div>
+</article>
