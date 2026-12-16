@@ -1,26 +1,104 @@
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-<header class="site-header">
+<header class="site-header" (keydown.escape)="dismissMenu(menu)" (focusout)="onFocusOut($event)">
   <div class="header-inner wrap">
-    <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="ForgeonLab, início"><img src="/favicon.ico" alt="" width="32" height="32" /><span>ForgeonLab</span></a>
-    <button class="menu-button" type="button" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-controls="main-nav" aria-label="Abrir ou fechar menu"><span></span><span></span><span></span></button>
+    <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="ForgeonLab, início">
+      <img src="/favicon.ico" alt="" width="56" height="56" />
+      <span>Forgeon<b>Lab</b></span>
+    </a>
+    <div class="header-actions">
+      <a
+        class="nav-cart"
+        routerLink="/carrinho"
+        (click)="closeMenu()"
+        [attr.aria-label]="
+          'Carrinho com ' + cart.count() + (cart.count() === 1 ? ' item' : ' itens')
+        "
+      >
+        <svg aria-hidden="true" class="icon"><use href="/icons.svg#bag" /></svg>
+        <span class="cart-count">{{ cart.count() }}</span>
+      </a>
+      <a class="button nav-cta" routerLink="/orcamento" (click)="closeMenu()">
+        <svg aria-hidden="true" class="icon"><use href="/icons.svg#message" /></svg>Pedir orçamento
+      </a>
+      <button
+        #menu
+        class="menu-button"
+        type="button"
+        (click)="menuOpen.set(!menuOpen())"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="main-nav"
+        [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
     <nav id="main-nav" class="main-nav" [class.open]="menuOpen()" aria-label="Navegação principal">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">Início</a>
-      <a routerLink="/loja" routerLinkActive="active" (click)="closeMenu()">Loja</a>
-      <a routerLink="/orcamento" routerLinkActive="active" (click)="closeMenu()">Personalizados</a>
-      <a routerLink="/portfolio" routerLinkActive="active" (click)="closeMenu()">Portfólio</a>
-      <a routerLink="/sobre" routerLinkActive="active" (click)="closeMenu()">Sobre</a>
-      <a class="nav-cart" routerLink="/carrinho" routerLinkActive="active" (click)="closeMenu()" [attr.aria-label]="'Carrinho com ' + cart.count() + (cart.count() === 1 ? ' item' : ' itens')">Carrinho <span class="cart-count">{{ cart.count() }}</span></a>
-      <a class="button button-small nav-cta" routerLink="/orcamento" (click)="closeMenu()">Conte sua ideia <span aria-hidden="true">↗</span></a>
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        (click)="closeMenu()"
+        >Início</a
+      >
+      <a
+        routerLink="/loja"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="closeMenu()"
+        >Loja</a
+      >
+      <a
+        routerLink="/portfolio"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="closeMenu()"
+        >Portfólio</a
+      >
+      <a
+        routerLink="/sobre"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="closeMenu()"
+        >Sobre nós</a
+      >
+      <a
+        class="mobile-quote"
+        routerLink="/orcamento"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        (click)="closeMenu()"
+        >Pedir orçamento</a
+      >
     </nav>
   </div>
 </header>
-<main id="conteudo"><router-outlet /></main>
+<main id="conteudo" tabindex="-1"><router-outlet /></main>
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div><a class="brand footer-brand" routerLink="/"><img src="/favicon.ico" alt="" width="34" height="34" /><span>ForgeonLab</span></a><p>Criamos com cuidado peças que guardam histórias, lembranças e ideias suas.</p></div>
-    <div><strong>Encontre sua peça</strong><a routerLink="/loja">Loja</a><a routerLink="/portfolio">Portfólio</a><a routerLink="/sobre">Sobre a ForgeonLab</a></div>
-    <div><strong>Vamos conversar</strong><a routerLink="/orcamento">Pedir orçamento</a><a href="https://wa.me/5511994476058" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="mailto:pessoal.forgeon@gmail.com">E-mail</a></div>
-    <div><strong>Por perto</strong><a href="https://www.instagram.com/forgeonlab/" target="_blank" rel="noopener noreferrer">&#64;forgeonlab ↗</a><small>Entregamos para todo o Brasil. Frete e prazo são combinados antes de confirmar o pedido.</small></div>
+    <div>
+      <a class="brand footer-brand" routerLink="/"
+        ><img src="/favicon.ico" alt="" width="50" height="50" /><span>Forgeon<b>Lab</b></span></a
+      >
+      <p>Chaveiros, miniaturas e brindes personalizados em 3D.</p>
+    </div>
+    <div>
+      <strong>Explore</strong><a routerLink="/loja">Loja</a><a routerLink="/portfolio">Portfólio</a
+      ><a routerLink="/sobre">Sobre a ForgeonLab</a>
+    </div>
+    <div>
+      <strong>Vamos conversar</strong><a routerLink="/orcamento">Pedir orçamento</a
+      ><a href="https://wa.me/5511994476058" target="_blank" rel="noopener noreferrer">WhatsApp</a
+      ><a href="mailto:pessoal.forgeon@gmail.com">E-mail</a>
+    </div>
+    <div>
+      <strong>Instagram</strong
+      ><a href="https://www.instagram.com/forgeonlab/" target="_blank" rel="noopener noreferrer"
+        >&#64;forgeonlab ↗</a
+      >
+    </div>
   </div>
-  <div class="wrap footer-bottom"><span>© 2026 ForgeonLab</span><span>Feito com carinho, de ideia em ideia.</span></div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 ForgeonLab</span><span>De São Paulo para todo o Brasil</span>
+  </div>
 </footer>

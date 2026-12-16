@@ -1,38 +1,31 @@
-# Cores da ForgeonLab
+# Identidade da ForgeonLab na web
 
-Paleta de referência para site, apresentações e peças digitais. O gradiente principal foi recuperado dos estilos do site anterior (src/app/core/components/button/button.component.scss, commit ed7e0f0): linear-gradient(135deg, #7B4DFF, #9F7BFF). Esses são os dois pontos de cor da assinatura visual. O roxo intermediário abaixo também existia como cor secundária no site anterior. O roxo escuro é um tom de interface derivado para manter leitura em botões e links.
+A abertura segue a [apresentação dos mascotes](https://www.instagram.com/forgeonlab/p/DeFAiKYIegq/) e a [campanha de Dia das Crianças](https://www.instagram.com/forgeonlab/p/DeZsmiSoLKL/). As duas publicações combinam títulos arredondados em dois tons, fundo lilás claro, estrelas e pequenos traços de ênfase. O site usa as ilustrações originais de `public/characters`. Nenhuma imagem depende do Instagram para carregar.
 
-| Papel | Tom | Hex | Uso |
-| --- | --- | --- | --- |
-| Base do gradiente | Roxo Forgeon | #7B4DFF | Início do gradiente, detalhes gráficos e foco |
-| Fim do gradiente | Lilás Forgeon | #9F7BFF | Final do gradiente e acentos |
-| Apoio | Lilás suave | #B48CFF | Destaques em fundo escuro |
-| Interface | Roxo escuro | #5530AD | Botões e texto de links sobre branco |
-| Superfície | Lilás quase branco | #F6F4FB | Faixas e fundos secundários |
-| Texto | Tinta | #211B30 | Texto principal |
+## Tipografia e cores
 
-![Paleta visual da ForgeonLab](./paleta.svg)
+Use Lilita One nos títulos e na assinatura ForgeonLab, sempre com o nome junto. Use Nunito nos textos, controles e formulários. O build serve os arquivos WOFF2 de alfabeto latino a partir do próprio domínio. As licenças ficam em `public/licenses`.
 
-## Gradiente oficial recuperado
+| Papel | Cor | Uso |
+| --- | --- | --- |
+| Roxo Forgeon | #7B4DFF | Início do gradiente de marca e foco |
+| Lilás Forgeon | #9F7BFF | Fim do gradiente de marca |
+| Lilás suave | #CBA6FF | Detalhes em fundo escuro |
+| Roxo escuro | #6819CE | Links, controles e títulos |
+| Lilás quase branco | #F7F2FF | Fundos e formulários |
+| Tinta | #240C43 | Texto principal |
+| Dourado | #FFBF1A | Estrelas e sublinhado ilustrado |
 
-    background: linear-gradient(135deg, #7B4DFF 0%, #9F7BFF 100%);
+![Paleta roxa da ForgeonLab](./paleta.svg)
 
-No código, use var(--forgeon-gradient). Os tons estão definidos em src/styles.scss como variáveis CSS --forgeon-*. Use o gradiente para assinatura visual, acentos e elementos grandes. Para texto branco em botões, use o roxo escuro sólido: a ponta lilás do gradiente é clara demais para garantir contraste de texto branco comum.
+O gradiente de marca original está em `--forgeon-gradient`. Para botões com texto branco, use o gradiente mais escuro de `--action`. As variáveis estão em `src/styles.scss`.
 
-## Direção de uso
+## Movimento
 
-- O nome da marca é **ForgeonLab**, sempre junto. Evite “Lab” como apelido isolado.
-- Prefira tipografia, espaço e detalhes roxos a fundos com muitos efeitos.
-- Guaru, Pingy e Disquete são o destaque da abertura: chegam em sequência pelo portal roxo e flutuam brevemente. Nas demais seções, apoiam a marca sem ocupar o lugar dos produtos e pedidos.
-- Imagens conceituais devem ser identificadas como estudo ou conceito. Troque por fotos reais assim que houver peças fotografadas e autorizadas.
-- Ao apresentar um pedido, descreva materiais, dimensões, acabamento, prazo e preço confirmados pela equipe; não prometa essas características antes da conversa.
+A abertura exibe Guaru, Disquete e Pingy. Os três chegam em sequência durante a abertura do portal. A última entrada termina em cerca de 1,4 segundo. O brilho da varinha e as estrelas acompanham os gestos dos personagens. No computador, as camadas se deslocam com o mouse.
 
-## Movimento na abertura
+Os controles ao lado da cena permitem pausar, retomar e repetir a chegada. O navegador mantém a cena montada, sem movimento e sem esses controles, quando a pessoa prefere movimento reduzido. O catálogo usa uma entrada curta durante a rolagem nos navegadores compatíveis. A galeria de pets aceita as setas do teclado nos controles e nas miniaturas e preserva os controles nativos do vídeo.
 
-O portal se abre e os personagens chegam em sequência: Guaru faz um voo curto, Pingy dá um salto e Disquete pousa com um pequeno balanço. A chegada dura cerca de 3,5 segundos, seguida de gestos suaves e contínuos próprios de cada personagem. O botão “Pausar movimento” interrompe a cena; “Rever a chegada” reinicia a sequência. A preferência de movimento reduzido desativa as animações e esconde esses controles. No celular, os personagens aparecem logo abaixo do título, antes da apresentação e dos botões de pedido. As ilustrações originais são preservadas.
+## Produtos
 
-## Cenário da abertura
-
-O banner tem céu azul em degradê, sol dourado e nuvens arredondadas, com gramado de ponta a ponta. O gramado e as nuvens são SVGs leves em public/scenery. O céu usa cores claras, por isso título, parágrafo e controles têm texto escuro, e o botão principal é roxo. O portal continua usando o gradiente roxo oficial. As cores da paisagem pertencem à ilustração e não substituem a paleta da ForgeonLab.
-
-O cenário tem nuvens que atravessam o céu em velocidades diferentes, sol em creme e amarelo claro, com iluminação difusa e movimento quase imperceptível. Doze partículas pequenas circulam pelo portal. O controle de pausa atua sobre o banner inteiro, incluindo os efeitos dos pseudo-elementos; movimento reduzido congela o céu e remove as partículas. A repetição reinicia a cena completa.
+As peças produzidas usam as [fotos e o vídeo fornecidos pela marca](../conteudo/midia-pets.md). Mantenha a identificação de conceito nas imagens de estudo. Materiais, dimensões, acabamento, prazo e preço definitivos dependem de confirmação da equipe.

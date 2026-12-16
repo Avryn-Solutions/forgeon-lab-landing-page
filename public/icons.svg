@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bag" viewBox="0 0 24 24">
+    <path d="M5.9 7h12.2a2 2 0 0 1 2 1.8l1 10a2.5 2.5 0 0 1-2.5 2.7H5.4a2.5 2.5 0 0 1-2.5-2.7l1-10a2 2 0 0 1 2-1.8Z"/>
+    <path d="M8.3 10V6a3.7 3.7 0 1 1 7.4 0v4"/>
+  </symbol>
+  <symbol id="message" viewBox="0 0 24 24">
+    <path d="M21.5 11.6a9.5 9.5 0 0 1-9.6 9.2c-1.65 0-3.1-.4-4.4-1.05L2.4 21.4l1.5-5A9.32 9.32 0 0 1 12 2.35a9.4 9.4 0 0 1 9.5 9.25Z"/>
+    <path d="M8.1 11.7h.1m3.75 0h.1m3.75 0h.1" stroke-width="2.6"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5" stroke-width="2.5"/>
+  </symbol>
+  <symbol id="cube" viewBox="0 0 24 24">
+    <path d="m3 6.9 9-5.1 9 5.1v10.2l-9 5.1-9-5.1Z M3 6.9l9 5.1 9-5.1M12 12v10.2M7.5 4.35l9 5.1"/>
+  </symbol>
+  <symbol id="wand" viewBox="0 0 24 24">
+    <path d="m3 18 12.7-12.7a1 1 0 0 1 1.4 0l1.6 1.6a1 1 0 0 1 0 1.4L6 21a1 1 0 0 1-1.4 0L3 19.4a1 1 0 0 1 0-1.4Zm9-9 3 3M7 2v5M4.5 4.5h5m8.5 10v5m-2.5-2.5h5M21 1.5V4m-1.25-1.25h2.5"/>
+  </symbol>
+  <symbol id="repeat" viewBox="0 0 24 24">
+    <path d="M3.5 4v5.5H9M4 9a8.5 8.5 0 1 1 .4 7.2"/>
+  </symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4v16L20 12Z" fill="currentColor"/></symbol>
+</svg>

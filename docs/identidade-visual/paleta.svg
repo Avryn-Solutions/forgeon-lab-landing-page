@@ -3,18 +3,18 @@
   <desc id="desc">Gradiente oficial de roxo #7B4DFF para lilás #9F7BFF e quatro tons de apoio.</desc>
   <defs><linearGradient id="forgeon" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#7B4DFF"/><stop offset="1" stop-color="#9F7BFF"/></linearGradient></defs>
   <rect width="900" height="520" fill="#FFFFFF"/>
-  <text x="36" y="58" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#211B30">ForgeonLab</text>
-  <text x="36" y="86" font-family="Arial,sans-serif" font-size="16" fill="#5530AD">IDENTIDADE VISUAL / CORES</text>
+  <text x="36" y="58" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#240C43">ForgeonLab</text>
+  <text x="36" y="86" font-family="Arial,sans-serif" font-size="16" fill="#6819CE">IDENTIDADE VISUAL / CORES</text>
   <rect x="36" y="115" width="828" height="155" rx="8" fill="url(#forgeon)"/>
-  <text x="55" y="235" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#211B30">#7B4DFF → #9F7BFF</text>
-  <rect x="36" y="306" width="191" height="125" rx="6" fill="#5530AD"/>
-  <rect x="248" y="306" width="191" height="125" rx="6" fill="#B48CFF"/>
-  <rect x="460" y="306" width="191" height="125" rx="6" fill="#F6F4FB" stroke="#E4DEEA"/>
-  <rect x="672" y="306" width="191" height="125" rx="6" fill="#211B30"/>
-  <g font-family="Arial,sans-serif" font-size="15" fill="#211B30">
-    <text x="36" y="458">Roxo escuro</text><text x="36" y="483">#5530AD</text>
-    <text x="248" y="458">Lilás suave</text><text x="248" y="483">#B48CFF</text>
-    <text x="460" y="458">Lilás quase branco</text><text x="460" y="483">#F6F4FB</text>
-    <text x="672" y="458">Tinta</text><text x="672" y="483">#211B30</text>
+  <text x="55" y="235" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#240C43">#7B4DFF → #9F7BFF</text>
+  <rect x="36" y="306" width="191" height="125" rx="6" fill="#6819CE"/>
+  <rect x="248" y="306" width="191" height="125" rx="6" fill="#CBA6FF"/>
+  <rect x="460" y="306" width="191" height="125" rx="6" fill="#F7F2FF" stroke="#E4DEEA"/>
+  <rect x="672" y="306" width="191" height="125" rx="6" fill="#240C43"/>
+  <g font-family="Arial,sans-serif" font-size="15" fill="#240C43">
+    <text x="36" y="458">Roxo escuro</text><text x="36" y="483">#6819CE</text>
+    <text x="248" y="458">Lilás suave</text><text x="248" y="483">#CBA6FF</text>
+    <text x="460" y="458">Lilás quase branco</text><text x="460" y="483">#F7F2FF</text>
+    <text x="672" y="458">Tinta</text><text x="672" y="483">#240C43</text>
   </g>
 </svg>

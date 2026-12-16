@@ -1,15 +1,162 @@
-:host { display: block; min-width: 0; }
-.media-stage { position: relative; aspect-ratio: 1; background: #ece7ef; overflow: hidden; }
-.media-stage.photo { aspect-ratio: 3 / 4; background: #211b30; }
-.media-stage img, .media-stage video { display: block; width: 100%; height: 100%; object-fit: contain; }
-.concept-badge { position: absolute; left: 1rem; bottom: 1rem; background: white; color: var(--forgeon-purple-dark); padding: .55rem .7rem; font-size: .76rem; }
-.navigation { display: flex; align-items: center; justify-content: space-between; margin-top: .7rem; }
-.navigation button { width: 44px; height: 44px; border: 1px solid #d9d1e2; background: transparent; color: var(--forgeon-purple-dark); font-size: 1.2rem; cursor: pointer; }
-.navigation span { color: #61576c; font-size: .8rem; }
-.thumbnails { display: flex; gap: .6rem; margin-top: .6rem; }
-.thumbnails button { position: relative; width: 72px; height: 84px; padding: 0; border: 2px solid transparent; background: #ece7ef; cursor: pointer; }
-.thumbnails button.selected { border-color: var(--forgeon-purple-base); }
-.thumbnails img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.thumbnails span { position: absolute; inset: 0; display: grid; place-items: center; color: white; background: #211b304d; }
-button:focus-visible { outline: 3px solid var(--forgeon-purple-base); outline-offset: 3px; }
-.caption { margin: 1rem 0 0; color: #61576c; font-size: .82rem; line-height: 1.6; }
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.media-stage {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: clamp(1rem, 3vw, 1.75rem);
+  background: var(--forgeon-lilac);
+
+  &.photo {
+    aspect-ratio: 3 / 4;
+    background: var(--forgeon-ink);
+  }
+
+  img,
+  video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  video:focus-visible {
+    outline-offset: -4px;
+  }
+}
+
+.concept-badge,
+.counter {
+  position: absolute;
+  padding: 0.45rem 0.8rem;
+  border-radius: 2rem;
+  color: var(--forgeon-purple-dark);
+  background: #fffffff2;
+  font-size: 0.76rem;
+  font-weight: 750;
+  pointer-events: none;
+}
+
+.concept-badge {
+  left: 1rem;
+  bottom: 1rem;
+}
+
+.counter {
+  right: 1rem;
+  top: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.navigation,
+.thumbnails {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+}
+
+.navigation {
+  container-type: inline-size;
+  margin-block: 1rem;
+  justify-content: space-between;
+
+  > button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    height: 44px;
+    border: 1px solid #ddd4ef;
+    border-radius: 50%;
+    background: white;
+    color: var(--forgeon-purple-dark);
+
+    &:hover {
+      background: var(--forgeon-purple-dark);
+      border-color: var(--forgeon-purple-dark);
+      color: white;
+    }
+  }
+
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.thumbnails {
+  flex-wrap: wrap;
+
+  button {
+    position: relative;
+    width: clamp(44px, 16cqi, 64px);
+    height: clamp(44px, 16cqi, 64px);
+    padding: 2px;
+    border-radius: 1rem;
+    border: 2px solid transparent;
+    background: transparent;
+
+    &:hover {
+      border-color: var(--forgeon-purple-soft);
+    }
+
+    &[aria-pressed='true'] {
+      border-color: var(--forgeon-purple-dark);
+    }
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0.75rem;
+  }
+
+  span {
+    position: absolute;
+    inset: 2px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: #211b3059;
+    border-radius: 0.75rem;
+  }
+}
+
+.caption {
+  margin: 1rem 0 0;
+  color: #61576c;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .media-enter {
+    animation: reveal 0.28s cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0.55;
+      transform: scale(1.035);
+    }
+  }
+
+  button {
+    transition:
+      color 0.18s,
+      background-color 0.18s,
+      border-color 0.18s,
+      transform 0.18s;
+
+    &:active {
+      transform: scale(0.94);
+    }
+  }
+}

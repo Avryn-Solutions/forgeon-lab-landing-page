@@ -1,21 +1,83 @@
 @use '../feature' as *;
+@include intro('pingy');
 
-.portfolio-intro { padding-bottom: 3.5rem; }
-.portfolio-content { padding-bottom: clamp(4rem, 8vw, 7rem); }
-.section-topline { display: grid; gap: 1rem; margin: 0 0 2rem; }
-.section-topline h2 { max-width: 700px; margin: 0; font-size: clamp(2rem, 4vw, 3.8rem); line-height: 1.06; letter-spacing: -.05em; }
-.section-topline p { max-width: 360px; margin: 0; color: #6b6375; font-size: .92rem; line-height: 1.7; }
-.portfolio-invite { display: grid; gap: 2rem; align-items: end; margin-bottom: clamp(3rem, 7vw, 6rem); padding: clamp(2rem, 6vw, 5rem); background: #261534; color: #fff; }
-.portfolio-invite .eyebrow { color: var(--forgeon-purple-soft); }
-.portfolio-invite h2 { max-width: 630px; margin: 0; font-size: clamp(2rem, 4vw, 4rem); line-height: 1.05; letter-spacing: -.05em; }
-.portfolio-invite p { max-width: 500px; margin: 1.2rem 0 0; color: #d1c3dc; line-height: 1.7; }
-.portfolio-invite .button-primary { justify-self: start; background: var(--forgeon-purple-soft); border-color: var(--forgeon-purple-soft); color: #241234; white-space: nowrap; }
-.portfolio-gallery { display: grid; gap: 2rem; align-items: center; }
-.portfolio-details h3 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.1; letter-spacing: -.04em; }
-.portfolio-details p { color: #6b6375; line-height: 1.7; }
-.portfolio-details .button-secondary { margin-top: 1rem; }
-@media (min-width: 700px) {
-  .section-topline { grid-template-columns: 1fr auto; align-items: end; }
-  .portfolio-gallery { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: clamp(2rem, 6vw, 5rem); }
-  .portfolio-invite { grid-template-columns: 1fr auto; }
+.portfolio-content {
+  display: grid;
+  gap: 1.5rem;
+  padding-bottom: clamp(2.5rem, 5vw, 5rem);
+
+  p {
+    max-width: 30rem;
+    margin: 0.9rem 0 0;
+    color: #594b70;
+    line-height: 1.6;
+  }
+  strong {
+    color: var(--forgeon-purple-dark);
+  }
+}
+
+.section-topline h2,
+.portfolio-details h3 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  line-height: 1.05;
+}
+
+.portfolio-gallery {
+  display: grid;
+  gap: 2rem;
+
+  app-media-carousel {
+    width: min(100%, 28rem);
+    margin-inline: auto;
+  }
+}
+
+.portfolio-details {
+  h3 {
+    font-size: clamp(1.6rem, 2.9vw, 2.35rem);
+  }
+  .button-secondary {
+    margin-top: 1.5rem;
+  }
+}
+
+.portfolio-invite {
+  @include invitation;
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+
+  .button-primary {
+    justify-self: start;
+  }
+}
+
+@media (min-width: 760px) {
+  .portfolio-content {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .section-topline {
+    grid-area: 1 / 2;
+    align-self: end;
+  }
+  .portfolio-gallery {
+    display: contents;
+    app-media-carousel {
+      grid-area: 1 / 1 / span 2;
+    }
+  }
+
+  .portfolio-details {
+    grid-area: 2 / 2;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e4d9f7;
+  }
+  .portfolio-invite {
+    grid-template-columns: 1fr auto;
+  }
 }

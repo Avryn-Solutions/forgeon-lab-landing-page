@@ -3,30 +3,66 @@
     @for (slide of slides(); track slide.src; let index = $index) {
       @if (selected() === index) {
         @if (slide.type === 'video') {
-          <video controls playsinline preload="none" [poster]="slide.thumbnail" [attr.aria-label]="slide.description">
+          <video
+            animate.enter="media-enter"
+            controls
+            playsinline
+            preload="none"
+            [poster]="slide.thumbnail"
+            [attr.aria-label]="slide.description"
+          >
             <source [src]="slide.src" type="video/mp4" />
             Seu navegador não reproduz este vídeo. <a [href]="slide.src">Abrir vídeo da peça</a>.
           </video>
         } @else {
-          <img [src]="slide.src" [alt]="slide.description" />
+          <img animate.enter="media-enter" [src]="slide.src" [alt]="slide.description" />
         }
       }
     }
-    @if (product().imageType !== 'photo') { <span class="concept-badge">Imagem conceitual</span> }
+    @if (product().imageType !== 'photo') {
+      <span class="concept-badge">Imagem conceitual</span>
+    }
+    @if (slides().length > 1) {
+      <span class="counter" aria-live="polite" aria-atomic="true"
+        >{{ selected() + 1 }} / {{ slides().length }} ·
+        {{ slides()[selected()].type === 'video' ? 'Vídeo' : 'Foto' }}</span
+      >
+    }
   </div>
   @if (slides().length > 1) {
-    <div class="navigation">
-      <button type="button" aria-label="Mídia anterior" (click)="move(-1)">←</button>
-      <span aria-live="polite" aria-atomic="true">{{ selected() + 1 }} / {{ slides().length }} · {{ slides()[selected()].type === 'video' ? 'Vídeo' : 'Foto' }}</span>
-      <button type="button" aria-label="Próxima mídia" (click)="move(1)">→</button>
-    </div>
-    <div class="thumbnails" aria-label="Escolher foto ou vídeo">
-      @for (slide of slides(); track slide.src; let index = $index) {
-        <button type="button" [class.selected]="selected() === index" [attr.aria-pressed]="selected() === index" [attr.aria-label]="'Ver ' + (slide.type === 'video' ? 'vídeo' : 'foto') + ': ' + slide.description" (click)="selected.set(index)">
-          <img [src]="slide.thumbnail" alt="" loading="lazy" />
-          @if (slide.type === 'video') { <span aria-hidden="true">▶</span> }
-        </button>
-      }
+    <div
+      class="navigation"
+      (keydown.arrowleft)="move(-1, $event)"
+      (keydown.arrowright)="move(1, $event)"
+    >
+      <button type="button" aria-label="Mídia anterior" (click)="move(-1)">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
+          <path d="M17 10H3m6-6-6 6 6 6" />
+        </svg>
+      </button>
+      <div class="thumbnails" role="group" aria-label="Escolher foto ou vídeo">
+        @for (slide of slides(); track slide.src; let index = $index) {
+          <button
+            #thumbnail
+            type="button"
+            [attr.aria-pressed]="selected() === index"
+            [attr.aria-label]="
+              'Ver ' + (slide.type === 'video' ? 'vídeo' : 'foto') + ': ' + slide.description
+            "
+            (click)="selected.set(index)"
+          >
+            <img [src]="slide.thumbnail" alt="" loading="lazy" />
+            @if (slide.type === 'video') {
+              <span aria-hidden="true">▶</span>
+            }
+          </button>
+        }
+      </div>
+      <button type="button" aria-label="Próxima mídia" (click)="move(1)">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
+          <path d="M3 10h14m-6-6 6 6-6 6" />
+        </svg>
+      </button>
     </div>
   }
   <p class="caption">{{ slides()[selected()].description }}</p>

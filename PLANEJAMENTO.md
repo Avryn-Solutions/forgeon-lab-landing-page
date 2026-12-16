@@ -4,7 +4,7 @@
 Transformar visitas em conversas e pedidos pelo WhatsApp, com produtos e portfólio em primeiro plano. A marca comunica criatividade, design e personalização; a impressão 3D aparece como o meio de produção.
 
 ## Direção visual
-Roxo profundo, superfícies claras, tipografia contemporânea e fotografias de objetos em destaque. Guaru, Pingy e Disquete aparecem em uma seção breve e em pontos de apoio, sem competir com os produtos. Movimento discreto em entradas, hover e transições. Interface mobile first.
+Guaru, Pingy e Disquete abrem a página em um portal roxo, com a tipografia arredondada e os detalhes ilustrados das campanhas da marca no Instagram. A abertura dá acesso à loja e ao orçamento. A vitrine e a galeria de pets vêm logo em seguida. O site respeita a preferência por movimento reduzido. Veja a [identidade visual](./docs/identidade-visual/README.md) para as referências e os controles de animação.
 
 ## Jornada principal
 Início → Loja → Produto → opções e observações → Carrinho → WhatsApp. Para projetos únicos: Início → Orçamento → WhatsApp → envio manual de arquivo.

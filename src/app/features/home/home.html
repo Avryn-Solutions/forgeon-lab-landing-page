@@ -1,68 +1,277 @@
-<section class="hero" [class.motion-paused]="motionPaused()" #arrival>
-  <div class="hero-landscape" aria-hidden="true">
-    <div class="hero-sun"></div>
-    <img class="hero-cloud cloud-one" src="/scenery/nuvem.svg" alt="" width="240" height="120" />
-    <img class="hero-cloud cloud-two" src="/scenery/nuvem.svg" alt="" width="240" height="120" />
-    <img class="hero-cloud cloud-three" src="/scenery/nuvem.svg" alt="" width="240" height="120" />
-    <img class="hero-grass" fetchpriority="high" src="/scenery/gramado-banner.svg" alt="" />
-  </div>
+<section class="hero">
   <div class="wrap hero-content">
     <div class="hero-copy">
-      <p class="eyebrow light">PODE ENTRAR. A IDEIA É SUA.</p>
-      <h1>A invasão da<br><em>ForgeonLab.</em></h1>
-      <p>Seu pet, um desenho, uma lembrança entre amigos. Criamos miniaturas e presentes com esses detalhes e entregamos para todo o Brasil.</p>
-      <div class="hero-actions"><a class="button" routerLink="/loja">Conhecer as peças <span aria-hidden="true">↗</span></a><a class="text-link" routerLink="/orcamento">Conte sua ideia <span aria-hidden="true">↗</span></a></div>
+      <p class="eyebrow">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#cube" /></svg>
+        Impressão 3D personalizada
+      </p>
+      <h1>
+        <span
+          >Sua ideia<svg class="rays" viewBox="0 0 64 56" aria-hidden="true">
+            <path
+              d="M6 32C4 20 5 2 13 2S17 21 11 32Q8 39 6 32ZM23 36C26 28 44 3 51 13S37 33 27 40Q20 44 23 36ZM31 49C44 44 62 39 62 48S44 55 31 54Q24 52 31 49Z"
+            /></svg
+        ></span>
+        <span class="highlight"
+          >ganha vida!<svg class="underline" viewBox="0 0 270 26" aria-hidden="true">
+            <path
+              d="M6 17Q125 -11 258 11"
+              fill="none"
+              stroke="#ffbf1a"
+              stroke-width="11"
+              pathLength="1"
+              stroke-linecap="round"
+            />
+            <path
+              d="M71 23Q158 8 236 20"
+              fill="none"
+              stroke="#ffbf1a"
+              stroke-width="4"
+              pathLength="1"
+              stroke-linecap="round"
+            /></svg
+        ></span>
+      </h1>
+      <p class="summary">
+        Chaveiros, miniaturas e brindes do seu jeito. <span>De São Paulo para todo o Brasil.</span>
+      </p>
+      <div class="hero-actions">
+        <a class="button" routerLink="/loja"
+          >Explorar loja
+          <svg aria-hidden="true" class="icon arrow"><use href="/icons.svg#arrow" /></svg
+        ></a>
+        <a class="button button-outline" routerLink="/orcamento">
+          <svg aria-hidden="true" class="icon"><use href="/icons.svg#wand" /></svg>Criar minha peça
+        </a>
+      </div>
     </div>
-    <div class="hero-art" aria-label="Guaru, Pingy e Disquete chegam pelo portal roxo da ForgeonLab em um cenário com céu azul, sol, nuvens e gramado verde" role="img">
-      <div class="hero-portal" aria-hidden="true"></div>
-      <div class="portal-particles" aria-hidden="true">
-        <div class="particle-ring">
-          @for (particle of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]; track particle) {
-            <span class="particle-position" [style.--angle]="particle * 30 + 'deg'">
-              <span class="portal-particle" [style.--delay]="particle * -.42 + 's'" [style.--size]="3 + particle % 3 * 2 + 'px'"></span>
-            </span>
-          }
+    <div
+      class="hero-art"
+      #arrival
+      [class.motion-paused]="motionPaused()"
+      (pointermove)="followPointer($event)"
+      (pointerleave)="centerScene()"
+      role="img"
+      aria-label="Guaru com sua varinha de estrela, o robô Disquete e o pinguim Pingy saltam por um portal roxo."
+    >
+      <div class="portal">
+        <svg viewBox="0 0 640 540">
+          <ellipse
+            class="streak"
+            transform="rotate(-24 320 287)"
+            cx="320"
+            cy="287"
+            rx="222"
+            ry="181"
+            fill="none"
+            stroke="white"
+            stroke-linecap="round"
+            stroke-width="5"
+            stroke-dasharray="75 270 15 80"
+          />
+        </svg>
+      </div>
+      <div class="hero-actor guaru">
+        <div class="wizard">
+          <img
+            fetchpriority="high"
+            src="/characters/guaru.webp"
+            alt=""
+            width="1200"
+            height="1200"
+          />
         </div>
       </div>
-      <div class="portal-trail" aria-hidden="true"></div>
-      <span class="magic-spark spark-one" aria-hidden="true">✦</span>
-      <span class="magic-spark spark-two" aria-hidden="true">✦</span>
-      <span class="magic-spark spark-three" aria-hidden="true">✦</span>
-      <div class="hero-actor hero-guaru"><img class="hero-character" src="/characters/guaru.webp" alt="" width="380" height="380"  /></div>
-      <div class="hero-actor hero-pingy"><img class="hero-character" src="/characters/pingy.webp" alt="" width="300" height="300"  /></div>
-      <div class="hero-actor hero-disquete"><img class="hero-character" src="/characters/disquete.webp" alt="" width="340" height="340"  /></div>
+      <div class="hero-actor disquete">
+        <img src="/characters/disquete.webp" alt="" width="1200" height="1200" />
+      </div>
+      <div class="hero-actor pingy">
+        <img src="/characters/pingy.webp" alt="" width="1200" height="1200" />
+      </div>
+      <svg class="flourish" viewBox="0 0 640 540" aria-hidden="true">
+        <defs>
+          <path
+            id="star"
+            d="M0-28C6-28 3-8 21-5C32-3 32 3 21 5C5 8 5 15 3 24Q0 34-4 24C-7 9-9 9-23 4Q-33 0-23-4C-1-9-8-28 0-28Z"
+          />
+          <linearGradient id="gold" x2=".45" y2="1">
+            <stop stop-color="#ffed59" />
+            <stop offset=".6" stop-color="#ffc213" />
+            <stop offset="1" stop-color="#ff930b" />
+          </linearGradient>
+          <linearGradient id="violet" x2=".45" y2="1">
+            <stop stop-color="#d283ff" />
+            <stop offset="1" stop-color="#7410df" />
+          </linearGradient>
+        </defs>
+        <g fill="url(#gold)">
+          <g transform="translate(99 145) scale(.92)"><use class="spark" href="#star" /></g>
+          <g transform="translate(538 79) scale(.8)"><use class="spark" href="#star" /></g>
+          <g transform="translate(330 442) scale(.62)"><use class="spark" href="#star" /></g>
+          <g transform="translate(624 406) scale(.6)"><use class="spark" href="#star" /></g>
+          <path
+            class="flash"
+            d="M177 43C170 34 164 16 172 14S182 31 181 42Q180 49 177 43ZM161 54C150 54 129 48 133 39S154 44 162 50Q169 55 161 54ZM162 76C151 87 139 90 137 84S146 73 161 72Q168 71 162 76Z"
+          />
+        </g>
+        <g fill="url(#violet)">
+          <g transform="translate(62 98) scale(.42)"><use class="spark" href="#star" /></g>
+          <g transform="translate(477 44) scale(.43)"><use class="spark" href="#star" /></g>
+          <g transform="translate(593 169) scale(.65)"><use class="spark" href="#star" /></g>
+          <g transform="translate(39 480) scale(.68)"><use class="spark" href="#star" /></g>
+          <g transform="translate(389 487) scale(.48)"><use class="spark" href="#star" /></g>
+          <path
+            transform="translate(1 -55)"
+            d="M39 285C34 274 28 249 36 250S45 270 44 283Q43 291 39 285ZM20 302C4 298-15 283-8 277S11 286 22 296Q28 303 20 302Z"
+          />
+        </g>
+      </svg>
     </div>
     <div class="arrival-controls">
-      <button type="button" (click)="replay(arrival)" aria-label="Rever a chegada de Guaru, Pingy e Disquete"><span aria-hidden="true">↻</span> Rever a chegada</button>
-      <button type="button" (click)="motionPaused.set(!motionPaused())" [attr.aria-pressed]="motionPaused()"><span aria-hidden="true">{{ motionPaused() ? '▷' : 'Ⅱ' }}</span> {{ motionPaused() ? 'Retomar movimento' : 'Pausar movimento' }}</button>
+      <button
+        type="button"
+        (click)="replay()"
+        title="Rever a chegada"
+        aria-label="Rever a chegada de Guaru, Pingy e Disquete"
+      >
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#repeat" /></svg>
+      </button>
+      <button
+        type="button"
+        (click)="motionPaused.set(!motionPaused())"
+        [title]="motionPaused() ? 'Retomar movimento' : 'Pausar movimento'"
+        [attr.aria-label]="motionPaused() ? 'Retomar movimento' : 'Pausar movimento'"
+      >
+        <svg class="icon" aria-hidden="true">
+          <use [attr.href]="motionPaused() ? '/icons.svg#play' : '/icons.svg#pause'" />
+        </svg>
+      </button>
     </div>
   </div>
+  <svg class="wave" viewBox="0 0 1440 78" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="white" d="M0 38C270-69 637 105 957 44S1275-9 1440 35V78H0Z" />
+  </svg>
 </section>
 
-<section class="intro section wrap">
-  <div class="section-top"><span class="eyebrow">O QUE CRIAMOS</span><span class="small-note">Cada detalhe começa com uma boa conversa.</span></div>
-  <div class="intro-layout"><h2>Para lembrar.<br>Para presentear.<br><em>Para ficar perto.</em></h2><div><p>Pode ser a foto de um pet, um desenho guardado há tempos ou uma ideia que você ainda não sabe explicar. A gente escuta, pensa no formato com você e cuida dos detalhes até ela ganhar forma.</p><a class="underlined" routerLink="/orcamento">Conte sua ideia <span aria-hidden="true">↗</span></a></div></div>
-  <div class="category-line"><span>Pets personalizados</span><span>Miniaturas</span><span>Chaveiros</span><span>Decoração</span><span>Projetos especiais</span></div>
+<section class="wrap featured-section section" aria-labelledby="featured-title">
+  <div class="section-heading">
+    <h2 id="featured-title">Nossas <em>criações</em></h2>
+    <a class="text-link" routerLink="/loja"
+      >Ver toda a loja <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow" /></svg
+    ></a>
+  </div>
+  <div class="featured-grid">
+    @for (product of featured; track product.id) {
+      <a class="featured-item reveal" [routerLink]="['/produto', product.slug]">
+        <div class="featured-image">
+          <img
+            [src]="product.images[0]"
+            [alt]="product.imageDescriptions?.[0] || product.name + ' — imagem conceitual'"
+            loading="lazy"
+          />
+          <span>{{ product.badge }}</span>
+        </div>
+        <div class="featured-copy">
+          <div>
+            <h3>{{ product.name }}</h3>
+            <span class="price">
+              @switch (product.priceType) {
+                @case ('QUOTE') {
+                  Sob orçamento
+                }
+                @case ('STARTING_AT') {
+                  A partir de {{ product.price | currency: 'BRL' }}
+                }
+                @default {
+                  {{ product.price | currency: 'BRL' }}
+                }
+              }
+            </span>
+          </div>
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow" /></svg>
+        </div>
+      </a>
+    }
+  </div>
+  <p class="concept-note">
+    As peças marcadas como conceito são estudos visuais. Confirmamos materiais, valores e prazos com
+    você antes da produção.
+  </p>
 </section>
 
-<section class="section featured-section">
-  <div class="wrap"><div class="section-heading"><div><p class="eyebrow">FEITO COM CUIDADO</p><h2>Peças e possibilidades.</h2></div><a class="underlined" routerLink="/loja">Ver o catálogo <span aria-hidden="true">↗</span></a></div>
-    <div class="featured-grid">
-      @for (product of featured; track product.id) {
-        <a class="featured-item" [routerLink]="['/produto', product.slug]">
-          <div class="featured-image"><img [src]="product.images[0]" [alt]="product.imageDescriptions?.[0] || product.name + ' — imagem conceitual'" [style.object-fit]="product.imageType === 'photo' ? 'contain' : 'cover'" loading="lazy" /><span>{{ product.imageType === 'photo' ? 'Peça produzida' : 'Conceito' }}</span></div>
-          <div class="featured-copy"><div><h3>{{ product.name }}</h3><p>{{ product.shortDescription }}</p></div><span class="price">@if (product.priceType === 'QUOTE') {Sob orçamento} @else if (product.priceType === 'STARTING_AT') {A partir de {{ product.price | currency:'BRL' }} } @else { {{ product.price | currency:'BRL' }} }</span></div>
-        </a>
-      }
+@if (pet; as product) {
+  <section class="custom-section section">
+    <div class="wrap custom-layout">
+      <div class="custom-copy reveal">
+        <p class="eyebrow">Do nosso portfólio</p>
+        <h2>Seu pet em <em>miniatura</em></h2>
+        <p>
+          O colete azul do Vida Loka, o pelo do Boomer, o nome de cada um na base. Quais detalhes
+          fazem o seu pet ser único?
+        </p>
+        <p>
+          Mande algumas fotos e conte como você imagina a pose. A gente cuida da modelagem e da
+          impressão em 3D.
+        </p>
+        <div class="custom-actions">
+          <a class="button" [routerLink]="['/produto', product.slug]"
+            >Criar minha miniatura
+            <svg class="icon arrow" aria-hidden="true"><use href="/icons.svg#arrow" /></svg
+          ></a>
+          <a class="text-link" routerLink="/portfolio">Ver portfólio</a>
+        </div>
+      </div>
+      <div class="custom-visual reveal"><app-media-carousel [product]="product" /></div>
     </div>
-    <p class="concept-note">A miniatura de pet aparece em uma foto real. Os itens marcados como conceito são estudos visuais. Materiais, valores e prazos são combinados com você antes de começar.</p>
+  </section>
+}
+
+<section class="section process-section wrap">
+  <h2>Como <em>funciona?</em></h2>
+  <ol class="steps">
+    <li class="reveal">
+      <h3>Conte a sua ideia</h3>
+      <p>Vale um desenho, uma foto ou uma mensagem pelo WhatsApp.</p>
+    </li>
+    <li class="reveal">
+      <h3>Escolha os detalhes</h3>
+      <p>Definimos juntos o tamanho, as cores, o acabamento, o valor e o prazo.</p>
+    </li>
+    <li class="reveal">
+      <h3>Hora de imprimir</h3>
+      <p>Com tudo aprovado, produzimos sua peça em 3D e cuidamos dos últimos detalhes.</p>
+    </li>
+    <li class="reveal">
+      <h3>Receba em casa</h3>
+      <p>Enviamos de São Paulo para todo o Brasil, com o frete combinado no pedido.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="closing section">
+  <div class="wrap closing-layout">
+    <div class="reveal">
+      <h2>Já tem uma ideia?</h2>
+      <p>Conte o que você imaginou e quantas peças quer fazer.</p>
+      <a class="button" routerLink="/orcamento"
+        ><svg class="icon" aria-hidden="true"><use href="/icons.svg#message" /></svg>Pedir
+        orçamento</a
+      >
+    </div>
+    <a class="mascots reveal" routerLink="/sobre">
+      <span>
+        @for (character of ['disquete', 'guaru', 'pingy']; track character) {
+          <img
+            [src]="'/characters/' + character + '.webp'"
+            width="200"
+            height="200"
+            alt=""
+            loading="lazy"
+          />
+        }
+      </span>
+      Conheça Disquete, Guaru e Pingy
+      <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow" /></svg>
+    </a>
   </div>
 </section>
-
-<section class="custom-section section"><div class="wrap custom-layout"><div class="custom-visual">@if (pet; as product) { <app-media-carousel [product]="product" /> }</div><div class="custom-copy"><p class="eyebrow">VIDA LOKA E BOOMER / PEÇAS PRODUZIDAS</p><h2>Um pouquinho deles,<br>sempre por perto.</h2><p>O colete e a gravata de Vida Loka, o pelo e a expressão de Boomer, os nomes nas bases. São detalhes das peças que você pode conhecer nas fotos e no vídeo. Para criar a sua, envie algumas fotos e conte o que torna seu pet tão especial.</p><ul><li>Fotos para conhecer seu pet</li><li>Pose e detalhes que você quer guardar</li><li>Nome para a base, se desejar</li></ul><a class="button" routerLink="/produto/pet-personalizado">Criar a miniatura do meu pet <span aria-hidden="true">↗</span></a><a class="underlined custom-portfolio-link" routerLink="/portfolio">Ver as peças de pertinho <span aria-hidden="true">↗</span></a></div></div></section>
-
-<section class="section process-section wrap"><div class="section-heading"><div><p class="eyebrow">COMO FUNCIONA</p><h2>Da primeira conversa<br>até a sua casa.</h2></div></div><div class="steps"><div><span>01</span><h3>Você nos conta</h3><p>Uma mensagem, foto ou arquivo já é um bom começo.</p></div><div><span>02</span><h3>Pensamos juntos</h3><p>Conversamos sobre formato, acabamento, valor e prazo.</p></div><div><span>03</span><h3>Criamos com cuidado</h3><p>Preparamos a peça com atenção ao que torna sua ideia especial.</p></div><div><span>04</span><h3>Enviamos para você</h3><p>Atendemos todo o Brasil. Frete e prazo são combinados antes da confirmação.</p></div></div></section>
-
-<section class="universe-section section"><div class="wrap universe-layout"><div><p class="eyebrow light">UNIVERSO FORGEONLAB</p><h2>Guaru, Pingy<br>e Disquete.</h2><p>Eles dão um pouco da nossa personalidade a cada canto da ForgeonLab: curiosidade para imaginar, carinho para ouvir e vontade de experimentar.</p><a class="underlined light-link" routerLink="/sobre">Conheça o universo <span aria-hidden="true">↗</span></a></div><div class="character-row"><div><img src="/characters/guaru.webp" alt="Guaru, sapo mágico da ForgeonLab" loading="lazy" /><strong>Guaru</strong></div><div><img src="/characters/pingy.webp" alt="Pingy, pinguim da ForgeonLab" loading="lazy" /><strong>Pingy</strong></div><div><img src="/characters/disquete.webp" alt="Disquete, robô da ForgeonLab" loading="lazy" /><strong>Disquete</strong></div></div></div></section>
-
-<section class="closing section wrap"><p class="eyebrow">AGORA É SUA VEZ</p><h2>Vamos conversar<br>sobre a sua ideia?</h2><div><a class="button" routerLink="/orcamento">Pedir orçamento <span aria-hidden="true">↗</span></a><a class="underlined" routerLink="/portfolio">Ver o portfólio <span aria-hidden="true">↗</span></a></div></section>

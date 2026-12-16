@@ -1,26 +1,285 @@
-.hero .eyebrow { color: var(--forgeon-purple-dark); }
-.hero-landscape { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.hero-grass { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
-.hero-sun { position: absolute; top: 7%; right: 7%; width: clamp(64px, 7vw, 100px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fffdf0 0%, #fff9d9 48%, #fff0b7 82%, #ffe6a0 100%); box-shadow: 0 0 18px 8px #fff4cf80, 0 0 55px 24px #fff0c34d; filter: blur(.6px); animation: sun-float 16s ease-in-out infinite; }
-.hero-cloud { position: absolute; left: -240px; height: auto; opacity: .95; animation: cloud-cross var(--duration) linear var(--delay) infinite; }
-.cloud-one { top: 6%; --duration: 60s; --delay: -13s; width: clamp(130px, 15vw, 210px); }
-.cloud-two { top: 3%; --duration: 80s; --delay: -50s; width: clamp(100px, 12vw, 180px); }
-.cloud-three { top: 39%; --duration: 95s; --delay: -81s; width: clamp(130px, 15vw, 230px); opacity: .8; }
-@media (max-width: 650px) {
-  .hero-sun { top: 4%; right: 5%; width: 58px; }
-  .cloud-one { top: 21%; --delay: -13s; width: 145px; }
-  .cloud-two { top: 2%; --delay: -40s; width: 100px; opacity: .8; }
-  .cloud-three { top: 45%; --delay: -65s; width: 150px; }
+.hero-content::before,
+.hero-content::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 25vw;
+  height: 22vw;
+  background: radial-gradient(circle, #a56be7 2px, transparent 2.5px) 0 0/15px 15px;
+  opacity: 0.18;
+  mask-image: radial-gradient(ellipse closest-side, #000 15%, transparent);
+  transform: rotate(-15deg);
+}
+.hero-content::before {
+  top: -10vw;
+  right: 94%;
+}
+.hero-content::after {
+  left: 91%;
+  bottom: -1vw;
 }
 
-.hero-sun::after { content: ''; position: absolute; inset: -75%; border-radius: 50%; background: radial-gradient(circle, #fff5d347 0%, #fff5d31f 40%, transparent 72%); z-index: -1; animation: sun-glow 12s ease-in-out infinite; }
-.portal-particles { position: absolute; inset: 7% 10% 9%; transform: rotate(-16deg) scaleX(.84); z-index: 4; pointer-events: none; }
-.particle-ring { position: absolute; inset: 0; animation: portal-orbit 28s linear infinite; }
-.particle-position { position: absolute; inset: 0; transform: rotate(var(--angle)); }
-.portal-particle { position: absolute; top: 0; left: 50%; width: var(--size); height: var(--size); border-radius: 50%; background: #faf3ff; box-shadow: 0 0 7px 2px #b48cffaa; animation: particle-glow 3.8s ease-in-out var(--delay) infinite; }
-.particle-position:nth-child(3n) .portal-particle { background: #ffe9aa; }
-@keyframes cloud-cross { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 480px)); } }
-@keyframes sun-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-@keyframes sun-glow { 0%, 100% { opacity: .45; transform: scale(1); } 50% { opacity: .6; transform: scale(1.025); } }
-@keyframes portal-orbit { to { transform: rotate(360deg); } }
-@keyframes particle-glow { 0%, 100% { opacity: .25; transform: scale(.6); } 50% { opacity: .95; transform: scale(1.15); } }
+.hero-art {
+  aspect-ratio: 640/540;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  --x: 0px;
+  --y: 0px;
+}
+.hero-art > * {
+  pointer-events: none;
+}
+.hero-art::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 91% 8% -2%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #5807b636, transparent 68%);
+}
+.portal,
+.flourish {
+  width: 100%;
+  position: absolute;
+  inset: 0;
+}
+.portal {
+  background: url('/scenery/portal.svg') center / contain no-repeat;
+}
+.streak {
+  animation: sweep 1.6s 0.15s var(--ease-out) both;
+}
+@keyframes sweep {
+  from {
+    stroke-dashoffset: 440;
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0.55;
+  }
+}
+.wizard::after {
+  content: '';
+  width: 28%;
+  aspect-ratio: 1;
+  position: absolute;
+  left: 12.5%;
+  top: 3.5%;
+  background: radial-gradient(circle, #fff 2%, #ffec6c66 35%, transparent 68%);
+  animation: glow 4.5s 1s ease-out infinite both;
+}
+.wizard {
+  position: relative;
+}
+@keyframes glow {
+  0%,
+  33%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  11% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+}
+.hero-actor {
+  position: absolute;
+  width: 44%;
+  animation: arrive 0.95s cubic-bezier(0.22, 0.82, 0.25, 1) var(--delay) both;
+  transform: rotate(var(--tilt));
+}
+.hero-actor img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 9px #4e008737);
+}
+.hero-actor > * {
+  animation: hover-flight var(--period) ease-in-out calc(0.95s + var(--delay)) infinite;
+}
+.guaru {
+  width: 56%;
+  top: 0;
+  left: 22%;
+  --delay: 0.08s;
+  --tilt: -8deg;
+  --period: 4.5s;
+  --start: translateY(46%) rotate(18deg);
+  --lift: translateY(-4%) rotate(3deg);
+}
+.disquete {
+  --depth: 0.66;
+  bottom: 4%;
+  left: 1%;
+  --delay: 0.26s;
+  --tilt: -23deg;
+  --period: 5.2s;
+  --start: translate(56%, -24%) rotate(14deg);
+  --lift: translate(-2%, -4%) rotate(-4deg);
+}
+.pingy {
+  --depth: 1.2;
+  right: 0.3%;
+  bottom: 9%;
+  --delay: 0.43s;
+  --tilt: 6deg;
+  --period: 4s;
+  --start: translate(-60%, -20%) rotate(-26deg);
+  --lift: translate(1%, -6%) rotate(5deg);
+}
+.pingy img {
+  transform-origin: 50% 90%;
+  animation-name: hop;
+}
+@keyframes hop {
+  0%,
+  32%,
+  85%,
+  100% {
+    transform: none;
+  }
+  43% {
+    transform: translateY(1.5%) rotate(-2deg);
+  }
+  60% {
+    transform: var(--lift);
+  }
+  74% {
+    transform: translateY(0.5%) rotate(-1deg);
+  }
+}
+.flourish {
+  overflow: visible;
+}
+.spark {
+  animation: twinkle 2.8s ease-in-out infinite backwards;
+}
+g:nth-child(2n) > .spark {
+  animation-delay: -0.9s;
+}
+g:nth-child(3n) > .spark {
+  animation-delay: -1.7s;
+}
+.flash {
+  transform-origin: 180px 63px;
+  animation: flash 4.5s 1s infinite both;
+}
+.portal {
+  animation: portal-in 0.82s var(--ease-out) both;
+}
+.flourish {
+  animation: spark-in 0.55s 0.55s var(--ease-out) both;
+}
+:is(.motion-paused, .offscreen) {
+  *,
+  *::after {
+    animation-play-state: paused !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art {
+    pointer-events: none;
+  }
+  .wizard::after {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portal {
+    --depth: -0.65;
+  }
+  .flourish {
+    --depth: 1.45;
+  }
+  .hero-art > * {
+    translate: calc(var(--x) * var(--depth, 1)) calc(var(--y) * var(--depth, 1));
+    transition: translate 0.6s var(--ease-out);
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: var(--start) scale(0.25);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  60% {
+    transform: var(--lift) rotate(var(--tilt)) scale(1.04);
+  }
+  83% {
+    transform: translateY(1%) rotate(var(--tilt)) scale(0.99);
+  }
+}
+@keyframes hover-flight {
+  50% {
+    transform: var(--lift);
+  }
+}
+@keyframes portal-in {
+  from {
+    transform: rotate(-50deg) scale(0.4);
+    opacity: 0;
+  }
+  64% {
+    transform: rotate(4deg) scale(1.04);
+  }
+}
+@keyframes spark-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: rotate(-8deg) scale(0.72);
+  }
+  50% {
+    transform: rotate(8deg) scale(1.12);
+  }
+}
+@keyframes flash {
+  0%,
+  34%,
+  100% {
+    transform: scale(0.68);
+    opacity: 0.25;
+  }
+  10%,
+  22% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  16% {
+    transform: scale(0.84);
+    opacity: 0.58;
+  }
+}
+@media (max-width: 740px) {
+  .hero-art {
+    grid-area: 3 / 1;
+    width: min(94%, 45svh, 420px);
+    margin-block: 0.85rem 0.5rem;
+  }
+  .flourish > g:first-of-type g:last-of-type {
+    display: none;
+  }
+  .hero-actor img {
+    filter: drop-shadow(0 6px 4px #4e008737);
+  }
+}
+@media (max-width: 740px) and (max-height: 650px) {
+  .hero-art {
+    width: min(92%, 41svh);
+    margin-block: 0.65rem 0.2rem;
+  }
+}
