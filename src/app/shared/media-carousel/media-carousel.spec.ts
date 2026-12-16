@@ -61,6 +61,29 @@ describe('Pet media carousel', () => {
     );
   });
 
+  it('shows the real keychains, links to full images and keeps all twelve slides reachable', () => {
+    const keychain = products.find((item) => item.slug === 'chaveiro-personalizado')!;
+    fixture.componentRef.setInput('product', keychain);
+    fixture.detectChanges();
+    expect(element.querySelector('.concept-badge')).toBeNull();
+    expect(element.querySelector('.media-stage img')?.getAttribute('src')).toBe(
+      keychain.galleryPreview,
+    );
+    const photos = element.querySelectorAll<HTMLImageElement>('.thumbnails img[data-photo]');
+    expect(photos).toHaveLength(12);
+    expect(new Set(keychain.images).size).toBe(12);
+    photos.forEach((img, index) => {
+      expect(img.alt.trim()).toBeTruthy();
+      expect(img.getAttribute('src')).toBe(keychain.images[index]);
+      expect(element.querySelector('.caption a')?.getAttribute('href')).toBe(
+        keychain.images[index],
+      );
+      fixture.componentInstance.move(1);
+      fixture.detectChanges();
+    });
+    expect(fixture.componentInstance.selected()).toBe(0);
+  });
+
   it('keeps the video keyboard controls independent of gallery navigation', () => {
     const video = element.querySelector('video')!;
     expect(press(video, 'ArrowRight').defaultPrevented).toBe(false);

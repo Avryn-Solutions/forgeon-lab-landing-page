@@ -91,7 +91,14 @@
 }
 
 .thumbnails {
-  flex-wrap: wrap;
+  position: relative;
+  min-width: 0;
+  justify-content: safe center;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--forgeon-purple-soft) transparent;
+  padding-bottom: 0.25rem;
 
   picture {
     display: block;
@@ -99,6 +106,7 @@
   }
 
   button {
+    flex-shrink: 0;
     position: relative;
     width: clamp(44px, 16cqi, 64px);
     height: clamp(44px, 16cqi, 64px);
@@ -109,6 +117,9 @@
 
     &:hover {
       border-color: var(--forgeon-purple-soft);
+    }
+    &:focus-visible {
+      outline-offset: -4px;
     }
 
     &[aria-pressed='true'] {

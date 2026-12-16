@@ -1,6 +1,22 @@
 import { Product } from '../core/models/product';
 
-// Pets: fotos reais fornecidas pela marca. Demais imagens: conceitos. Confirmar preços e opções no atendimento.
+// Fotos do carrossel e do Reel da ForgeonLab. Fontes e ordem em docs/conteudo/midia-chaveiros.md.
+const keychains = [
+  { file: 'mascotes', alt: 'Chaveiros das quatro equipes com robô, águia, camaleão e lhama em branco e laranja sobre bases pretas.' },
+  { file: 'ec-torrico', alt: 'Chaveiro azul e amarelo do E.C. Torrico em forma de diamante.' },
+  { file: 'mra-solucoes', alt: 'Chaveiro da MRA Soluções Tecnológicas com o nome em letras vermelhas sobre fundo preto.' },
+  { file: 'ensaio-jandira', alt: 'Chaveiro branco retangular com a inscrição CCB Ensaio regional Jandira 2025 em relevo.' },
+  { file: 'sao-luiz', alt: 'Chaveiro redondo do São Luiz Futebol Clube, com uma bola no centro e borda vermelha.' },
+  { file: 'escudo-ece', alt: 'Chaveiro em forma de escudo branco com estrela e letras E.C.E em azul.' },
+  { file: 'escudo-ghv', alt: 'Chaveiro com as iniciais G, H e V em branco sobre escudo preto.' },
+  { file: 'solta-q-volta', alt: 'Chaveiro circular Solta Q Volta, com brasão em preto, azul e branco.' },
+  { file: 'robo', alt: 'Detalhe do robô com fones e uma lupa que destaca um pequeno inseto.' },
+  { file: 'aguia', alt: 'Mascote de águia com boné, fones e microfone no chaveiro impresso em 3D.' },
+  { file: 'camaleao', alt: 'Chaveiro de camaleão com cauda enrolada e detalhes em relevo.' },
+  { file: 'lhama', alt: 'Chaveiro de lhama com óculos redondos e um computador nas mãos.' },
+];
+
+// Confirmar preços e opções no atendimento.
 export const products: Product[] = [
   {
     id: 'pet-personalizado', name: 'Miniatura de pet em 3D', slug: 'pet-personalizado',
@@ -23,12 +39,20 @@ export const products: Product[] = [
   },
   {
     id: 'chaveiro-personalizado', name: 'Chaveiro 3D personalizado', slug: 'chaveiro-personalizado',
-    shortDescription: 'Crie um chaveiro com uma inicial, um nome ou um desenho. Escolha a cor e o acabamento para presentear ou distribuir em um evento.',
-    description: 'Envie a arte ou descreva o símbolo que você quer levar nas chaves. Diga o tamanho aproximado e quantas peças deseja, especialmente se cada uma levar um nome diferente.',
-    imageDescriptions: ['Conceito de chaveiros com iniciais em relevo e argolas metálicas.'],
-    price: 5, priceType: 'FIXED', category: 'chaveiros', images: ['/products/chaveiros.webp'],
-    coverImage: '/products/chaveiros-768.webp',
-    featured: true, customizable: true, active: true, badge: 'Conceito', leadTime: 'Prazo definido após avaliação',
+    shortDescription: 'Seu logotipo, nome ou mascote em um chaveiro feito por impressão 3D. Veja peças que produzimos para empresas, times e eventos.',
+    description: 'Envie a arte ou um rascunho pelo WhatsApp. Conte a largura desejada, as cores e quantos chaveiros você precisa de cada modelo. Se for para um evento, inclua a data.',
+    price: 5, priceType: 'FIXED', category: 'chaveiros',
+    images: keychains.map(({ file }) => `/products/chaveiros/${file}.webp`),
+    coverImage: '/products/chaveiros/mascotes-768.webp',
+    galleryPreview: '/products/chaveiros/mascotes-720.webp',
+    thumbnailSources: keychains.map(({ file }) => `/products/chaveiros/${file}-160.webp`),
+    imageDescriptions: keychains.map(({ alt }) => alt),
+    sourceLinks: [
+      { name: 'Modelos do Instagram', url: 'https://www.instagram.com/p/DWKSneDD70p/' },
+      { name: 'Reel dos mascotes', url: 'https://www.instagram.com/reel/DhA7kcXkq_m/' },
+    ],
+    imageType: 'photo',
+    featured: true, customizable: true, active: true, badge: 'Peça produzida', leadTime: 'Prazo definido após avaliação',
     options: [{ name: 'Cor', values: ['Roxo', 'Preto', 'Branco', 'Outra cor'] }, { name: 'Acabamento', values: ['Fosco', 'Brilhante'] }],
   },
   {

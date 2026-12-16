@@ -25,10 +25,42 @@
   gap: 1.8rem;
   padding-bottom: 4rem;
 
-  app-media-carousel,
+  .product-gallery,
   .product-info {
     width: min(100%, 34rem);
     margin-inline: auto;
+  }
+}
+
+.sources {
+  display: flex;
+  gap: 0 1.25rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 850;
+  color: var(--forgeon-purple-dark);
+  a {
+    display: inline-flex;
+    gap: 0.25rem;
+    align-items: center;
+    min-height: 44px;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: 849px) {
+  .product-gallery {
+    display: contents;
+  }
+  app-media-carousel,
+  .sources {
+    width: min(100%, 34rem);
+    margin-inline: auto;
+  }
+  .sources {
+    order: 1;
   }
 }
 

@@ -29,35 +29,55 @@
     </div>
   </section>
 
-  <section class="feature-shell project keychains" aria-labelledby="keychains-heading">
-    <div>
-      <span class="eyebrow">Chaveiros personalizados</span>
-      <h2 id="keychains-heading">Um mascote para cada equipe</h2>
-      <a
-        class="text-link"
-        href="https://www.instagram.com/reel/DhA7kcXkq_m/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <svg class="icon" aria-hidden="true"><use href="/icons.svg#play" /></svg>
-        Ver o vídeo no Instagram <span aria-hidden="true">↗</span>
+  @if (keychain; as item) {
+    <section class="feature-shell project keychains" aria-labelledby="keychains-heading">
+      <div class="keychain-heading">
+        <span class="eyebrow">Chaveiros personalizados</span>
+        <h2 id="keychains-heading">Um mascote para cada equipe</h2>
+      </div>
+      <a class="keychain-image" [routerLink]="['/produto', item.slug]">
+        <picture>
+          <source [attr.srcset]="item.galleryPreview" />
+          <img
+            [src]="item.images[0]"
+            [alt]="item.imageDescriptions?.[0] ?? item.name"
+            loading="lazy"
+            width="720"
+            height="960"
+            data-photo
+          />
+        </picture>
       </a>
-    </div>
-    <div>
-      <p>
-        O cliente enviou pelo direct do Instagram as artes de quatro equipes. Transformamos cada
-        mascote em um chaveiro impresso em 3D.
-      </p>
-      <p>
-        Consegue encontrar o <strong>bug</strong>? Mantivemos esse detalhe do desenho original na
-        lupa do robô.
-      </p>
-      <a class="button-secondary" routerLink="/orcamento" [queryParams]="{ tipo: 'brinde' }">
-        Orçar chaveiros para a equipe
-        <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow" /></svg>
-      </a>
-    </div>
-  </section>
+      <div>
+        <p>
+          O cliente enviou pelo direct do Instagram as artes de quatro equipes. Transformamos cada
+          mascote em um chaveiro impresso em 3D.
+        </p>
+        <p>
+          O formato e as cores se repetem nas quatro peças, mas cada equipe tem uma pista própria.
+          Na lupa do robô, por exemplo, dá para ver um pequeno <strong>bug</strong>.
+        </p>
+        <a class="button-secondary" [routerLink]="['/produto', item.slug]">
+          Ver chaveiros personalizados
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow" /></svg>
+        </a>
+        <div class="project-links">
+          <a class="text-link" routerLink="/orcamento" [queryParams]="{ tipo: 'brinde' }"
+            >Orçar para a equipe</a
+          >
+          <a
+            class="text-link"
+            href="https://www.instagram.com/reel/DhA7kcXkq_m/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#play" /></svg>
+            Ver o Reel <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  }
 
   <section class="feature-shell portfolio-invite">
     <div>

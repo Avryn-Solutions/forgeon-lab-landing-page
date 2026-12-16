@@ -11,5 +11,7 @@ import { MediaCarousel } from '../../shared/media-carousel/media-carousel';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Portfolio {
-  readonly pet = inject(CatalogService).getProductBySlug('pet-personalizado');
+  private readonly catalog = inject(CatalogService);
+  readonly pet = this.catalog.getProductBySlug('pet-personalizado');
+  readonly keychain = this.catalog.getProductBySlug('chaveiro-personalizado');
 }

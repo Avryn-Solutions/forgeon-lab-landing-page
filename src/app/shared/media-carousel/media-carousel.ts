@@ -42,6 +42,19 @@ export class MediaCarousel {
       })),
     ];
   });
+
+  select(index: number): void {
+    this.selected.set(index);
+    const button = this.thumbnails()[index]?.nativeElement;
+    const strip = button?.parentElement;
+    if (!button || !strip || strip.scrollWidth <= strip.clientWidth) return;
+    const left = button.offsetLeft;
+    const right = left + button.offsetWidth;
+    if (left < strip.scrollLeft) strip.scrollLeft = left;
+    else if (right > strip.scrollLeft + strip.clientWidth)
+      strip.scrollLeft = right - strip.clientWidth;
+  }
+
   move(direction: number, event?: Event): void {
     event?.preventDefault();
     const thumbnails = this.thumbnails();
@@ -49,7 +62,7 @@ export class MediaCarousel {
     const current = focused === -1 ? this.selected() : focused;
     const count = this.slides().length;
     const next = (current + direction + count) % count;
-    this.selected.set(next);
+    this.select(next);
     if (focused !== -1) thumbnails[next].nativeElement.focus();
   }
 }

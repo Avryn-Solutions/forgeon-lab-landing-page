@@ -1,4 +1,8 @@
-<section class="carousel" aria-label="Fotos e vídeo da peça" aria-roledescription="carrossel">
+<section
+  class="carousel"
+  [attr.aria-label]="'Galeria de ' + product().name"
+  aria-roledescription="carrossel"
+>
   <div class="media-stage" [class.photo]="product().imageType === 'photo'">
     @for (slide of slides(); track slide.src; let index = $index) {
       @if (selected() === index) {
@@ -15,7 +19,11 @@
             Seu navegador não reproduz este vídeo. <a [href]="slide.src">Abrir vídeo da peça</a>.
           </video>
         } @else {
-          <img animate.enter="media-enter" [src]="slide.src" [alt]="slide.description" />
+          <img
+            animate.enter="media-enter"
+            [src]="index === 0 ? (product().galleryPreview ?? slide.src) : slide.src"
+            [alt]="slide.description"
+          />
         }
       }
     }
@@ -40,7 +48,11 @@
           <path d="M17 10H3m6-6-6 6 6 6" />
         </svg>
       </button>
-      <div class="thumbnails" role="group" aria-label="Escolher foto ou vídeo">
+      <div
+        class="thumbnails"
+        role="group"
+        [attr.aria-label]="product().video ? 'Escolher foto ou vídeo' : 'Escolher foto'"
+      >
         @for (slide of slides(); track slide.src; let index = $index) {
           <button
             #thumbnail
@@ -49,7 +61,7 @@
             [attr.aria-label]="
               'Ver ' + (slide.type === 'video' ? 'vídeo' : 'foto') + ': ' + slide.description
             "
-            (click)="selected.set(index)"
+            (click)="select(index)"
           >
             @if (slide.type === 'image' && product().imageType === 'photo') {
               <picture>

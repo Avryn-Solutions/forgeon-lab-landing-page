@@ -23,9 +23,11 @@ export interface Product {
   category: string;
   images: string[];
   coverImage?: string;
+  galleryPreview?: string;
   thumbnailSources?: string[];
   imageType?: 'photo' | 'concept';
   imageDescriptions?: string[];
+  sourceLinks?: { name: string; url: string }[];
   video?: { src: string; poster: string; description: string };
   featured: boolean;
   customizable: boolean;
