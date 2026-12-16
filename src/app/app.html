@@ -100,7 +100,12 @@
     </div>
     <div>
       <strong>Vamos conversar</strong><a routerLink="/orcamento">Pedir orçamento</a
-      ><a href="https://wa.me/5511994476058" target="_blank" rel="noopener noreferrer">WhatsApp</a
+      ><a
+        href="https://wa.me/5511994476058"
+        target="_blank"
+        rel="noopener noreferrer"
+        (click)="analytics.whatsapp('rodape')"
+        >WhatsApp</a
       ><a href="mailto:pessoal.forgeon@gmail.com">E-mail</a>
     </div>
     <div>
@@ -111,6 +116,43 @@
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <span>© 2026 ForgeonLab</span><span>Produção em Jandira, SP · Atendimento online</span>
+    <span>© 2026 ForgeonLab</span>
+    @if (analytics.available()) {
+      <button
+        class="privacy-link"
+        type="button"
+        (click)="analytics.preferencesOpen.set(true)"
+        [attr.aria-expanded]="analytics.preferencesOpen()"
+      >
+        Cookies e privacidade
+      </button>
+    }
+    <span>Produção em Jandira, SP · Atendimento online</span>
   </div>
 </footer>
+@if (analytics.preferencesOpen()) {
+  <aside class="consent" aria-labelledby="consent-title">
+    <strong id="consent-title">Cookies de análise</strong>
+    <p>
+      Podemos usar o Google Analytics para medir visitas, produtos vistos e cliques no WhatsApp?
+      Você pode mudar sua escolha no rodapé.
+    </p>
+    <details>
+      <summary>Como usamos os dados</summary>
+      <p>
+        O Google recebe dados de navegação e do dispositivo. Não enviamos seu nome, o texto do
+        orçamento ou a mensagem do WhatsApp ao Analytics. O carrinho funciona mesmo se você recusar.
+        <a
+          href="https://policies.google.com/technologies/partner-sites?hl=pt-BR"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Saiba mais no Google</a
+        >.
+      </p>
+    </details>
+    <div class="choices">
+      <button type="button" (click)="analytics.choose('denied')">Recusar</button>
+      <button type="button" (click)="analytics.choose('granted')">Aceitar</button>
+    </div>
+  </aside>
+}

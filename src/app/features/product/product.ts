@@ -2,6 +2,7 @@ import { MediaCarousel } from '../../shared/media-carousel/media-carousel';
 import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { AnalyticsService } from '../../core/services/analytics.service';
 import { CartService } from '../../core/services/cart.service';
 import { CatalogService } from '../../core/services/catalog.service';
 import { WhatsAppService } from '../../core/services/whatsapp.service';
@@ -16,6 +17,7 @@ import { Product as ProductModel } from '../../core/models/product';
 })
 export class Product {
   private readonly route = inject(ActivatedRoute);
+  private readonly analytics = inject(AnalyticsService);
   private readonly catalog = inject(CatalogService);
   private readonly cart = inject(CartService);
   private readonly whatsApp = inject(WhatsAppService);
@@ -45,11 +47,16 @@ export class Product {
     if (this.requiredMissing(product)) return;
     this.cart.add(product, this.quantity(), this.selectedOptions(), this.notes());
     this.added.set(true);
+    this.analytics.addToCart(product, this.quantity());
   }
 
   directOrder(event: MouseEvent, product: ProductModel): void {
     this.attempted.set(true);
-    if (this.requiredMissing(product)) event.preventDefault();
+    if (this.requiredMissing(product)) {
+      event.preventDefault();
+      return;
+    }
+    this.analytics.whatsapp('produto');
   }
 
   buyUrl(product: ProductModel): string {

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { QuoteRequest } from '../../core/models/quote';
+import { AnalyticsService } from '../../core/services/analytics.service';
 import { WhatsAppService } from '../../core/services/whatsapp.service';
 
 @Component({
@@ -12,6 +13,7 @@ import { WhatsAppService } from '../../core/services/whatsapp.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Quote {
+  private readonly analytics = inject(AnalyticsService);
   private readonly whatsApp = inject(WhatsAppService);
   private readonly preset = inject(ActivatedRoute).snapshot.queryParamMap.get('tipo');
   private readonly initialType = new Map([
@@ -47,5 +49,6 @@ export class Quote {
       return;
     }
     window.open(this.whatsApp.quoteUrl(this.request), '_blank', 'noopener,noreferrer');
+    this.analytics.whatsapp('orcamento');
   }
 }
