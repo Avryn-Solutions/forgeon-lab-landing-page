@@ -51,7 +51,14 @@
             "
             (click)="selected.set(index)"
           >
-            <img [src]="slide.thumbnail" alt="" loading="lazy" />
+            @if (slide.type === 'image' && product().imageType === 'photo') {
+              <picture>
+                <source [attr.srcset]="slide.thumbnail" />
+                <img [src]="slide.src" [alt]="slide.description" loading="lazy" data-photo />
+              </picture>
+            } @else {
+              <img [src]="slide.thumbnail" alt="" loading="lazy" />
+            }
             @if (slide.type === 'video') {
               <span aria-hidden="true">▶</span>
             }
@@ -65,5 +72,13 @@
       </button>
     </div>
   }
-  <p class="caption">{{ slides()[selected()].description }}</p>
+  @let current = slides()[selected()];
+  <p class="caption">
+    {{ current.description }}
+    @if (current.type === 'image' && product().imageType === 'photo') {
+      <a [href]="current.src" target="_blank" rel="noopener noreferrer">
+        Ampliar foto <span aria-hidden="true">↗</span>
+      </a>
+    }
+  </p>
 </section>

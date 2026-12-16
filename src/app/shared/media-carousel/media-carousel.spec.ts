@@ -22,6 +22,22 @@ describe('Pet media carousel', () => {
     return event;
   }
 
+  it('exposes original photos in HTML and uses thumbnails for the selectors', () => {
+    const images = element.querySelectorAll<HTMLImageElement>('.thumbnails img[data-photo]');
+    expect(images).toHaveLength(products[0].images.length);
+    images.forEach((img, index) => {
+      expect(img.getAttribute('src')).toBe(products[0].images[index]);
+      expect(img.alt).toBe(products[0].imageDescriptions?.[index]);
+      expect(img.closest('picture')?.querySelector('source')?.getAttribute('srcset')).toBe(
+        products[0].thumbnailSources?.[index],
+      );
+    });
+    expect(element.querySelector('.caption a')).toBeNull();
+    fixture.componentInstance.move(-1);
+    fixture.detectChanges();
+    expect(element.querySelector('.caption a')?.getAttribute('href')).toBe(products[0].images[1]);
+  });
+
   it('opens on the video, replaces it with photos and loops in both directions', () => {
     expect(element.querySelector('video source')?.getAttribute('src')).toBe(products[0].video?.src);
     (element.querySelector('[aria-label="Próxima mídia"]') as HTMLButtonElement).click();

@@ -20,13 +20,18 @@ if (robots.match(/^\s*Sitemap:\s*(\S+)/im)?.[1] !== origin + '/sitemap.xml') {
 }
 
 const sitemap = new JSDOM(read('browser/sitemap.xml'), { contentType: 'application/xml' });
-const locations = Array.from(
-  sitemap.window.document.querySelectorAll('urlset > url > loc'),
-  (loc) => loc.textContent.trim(),
-);
+const imageNs = 'http://www.google.com/schemas/sitemap-image/1.1';
+const entries = [...sitemap.window.document.querySelectorAll('urlset > url')];
+const photos = new Map();
 const expected = new Set(indexable.map((route) => origin + route));
-for (const url of locations) {
+for (const entry of entries) {
+  const url = entry.querySelector('loc')?.textContent.trim();
   if (!expected.delete(url)) errors.push('URL inesperada ou duplicada no sitemap: ' + url);
+  const images = Array.from(entry.getElementsByTagNameNS(imageNs, 'loc'), (loc) =>
+    loc.textContent.trim(),
+  );
+  if (images.length !== new Set(images).size) errors.push('Fotos repetidas no sitemap: ' + url);
+  photos.set(url, images);
 }
 for (const url of expected) errors.push('URL ausente do sitemap: ' + url);
 
@@ -69,6 +74,19 @@ for (const route of routes) {
   for (const image of document.querySelectorAll('img:not([alt])')) {
     fail('imagem sem atributo alt: ' + image.getAttribute('src'));
   }
+  const originals = new Set();
+  for (const img of document.querySelectorAll('main img[data-photo]')) {
+    const src = new URL(img.src || '/', origin);
+    if (!img.alt.trim() || !img.getAttribute('src')) fail('foto sem descrição ou endereço');
+    if (src.origin !== origin || !existsSync(join(dist, 'browser', src.pathname))) {
+      fail('foto original indisponível: ' + src.href);
+    }
+    originals.add(src.href);
+  }
+  for (const image of photos.get(url) ?? []) {
+    if (!originals.delete(image)) fail('imagem do sitemap ausente na página: ' + image);
+  }
+  if (indexable.includes(route) && originals.size) fail('foto original ausente do sitemap');
 
   const data = [];
   for (const script of document.querySelectorAll('script[type="application/ld+json"]')) {
@@ -110,5 +128,10 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log('SEO válido em %d rotas, com %d URLs no sitemap.', routes.length, indexable.length);
+  console.log(
+    'SEO válido em %d rotas, com %d URLs e %d fotos distintas no sitemap.',
+    routes.length,
+    indexable.length,
+    new Set([...photos.values()].flat()).size,
+  );
 }

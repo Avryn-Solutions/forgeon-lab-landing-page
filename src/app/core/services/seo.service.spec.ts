@@ -8,6 +8,33 @@ import { Quote } from '../../features/quote/quote';
 import { Product } from '../../features/product/product';
 
 describe('SEO during browser navigation', () => {
+  it('replaces page-specific markup without carrying it into unrelated routes', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideRouter(routes), { provide: TitleStrategy, useClass: SeoService }],
+    });
+    const router = await RouterTestingHarness.create();
+    const schema = () =>
+      JSON.parse(document.head.querySelector('[data-page-schema]')?.textContent || 'null');
+    await router.navigateByUrl('/');
+    expect(schema()).toMatchObject({
+      '@type': 'WebSite',
+      name: 'ForgeonLab',
+      url: 'https://forgeonlab.com.br/',
+    });
+    await router.navigateByUrl('/impressao-3d');
+    expect(document.head.querySelectorAll('[data-page-schema]')).toHaveLength(1);
+    expect(schema()).toMatchObject({
+      '@type': 'Article',
+      headline: router.routeNativeElement?.querySelector('h1')?.textContent,
+      image: 'https://forgeonlab.com.br/products/pets/vida-loka.webp',
+    });
+    await router.navigateByUrl('/portfolio');
+    expect(schema()).toBeNull();
+    expect(document.querySelector<HTMLMetaElement>('meta[property="og:type"]')?.content).toBe(
+      'website',
+    );
+  });
+
   it.each([
     ['24', 24],
     ['-2', 1],

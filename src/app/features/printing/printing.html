@@ -94,7 +94,10 @@
 
     <section class="example">
       <img
-        src="/products/pets/vida-loka-768.webp"
+        src="/products/pets/vida-loka.webp"
+        srcset="/products/pets/vida-loka-768.webp 768w, /products/pets/vida-loka.webp 1200w"
+        sizes="(max-width: 440px) calc(100vw - 80px), 368px"
+        data-photo
         loading="lazy"
         width="384"
         height="512"
@@ -139,6 +142,7 @@
     </aside>
     <footer>
       <a routerLink="/sobre" rel="author">Equipe ForgeonLab</a>
+      · <time datetime="2026-12-16">16 de dezembro de 2026</time>
       <p>
         Trabalhamos com modelagem e impressão 3D de miniaturas, chaveiros e brindes personalizados
         em Jandira, na Grande São Paulo. Nosso atendimento é online.
