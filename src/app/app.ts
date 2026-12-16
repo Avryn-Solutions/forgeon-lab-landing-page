@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { CartService } from './core/services/cart.service';
 
 @Component({
@@ -9,6 +9,7 @@ import { CartService } from './core/services/cart.service';
   styleUrl: './app.scss',
 })
 export class App {
+  protected readonly navigation = inject(Router).lastSuccessfulNavigation;
   readonly cart = inject(CartService);
   readonly menuOpen = signal(false);
   closeMenu() {
