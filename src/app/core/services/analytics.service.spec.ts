@@ -65,6 +65,25 @@ describe('ForgeonLab analytics', () => {
     expect(events()).toHaveLength(1);
   });
 
+  it('disables automatic views before the tag initializes on a product landing page', async () => {
+    const { analytics, router } = await setup();
+    await router.navigateByUrl('/produto/chaveiro-personalizado?extra=privado');
+    analytics.choose('granted');
+    const init = commands().slice(0, 4);
+    expect(init.map(([command]) => command)).toEqual(['consent', 'set', 'js', 'config']);
+    expect(init[1][1]).toMatchObject({
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+    expect(init[3]).toEqual(['config', tag, init[1][1]]);
+    expect(events().map(([, name]) => name)).toEqual(['page_view', 'view_item']);
+    expect(events()[0][2].page_location).toBe(
+      'https://forgeonlab.com.br/produto/chaveiro-personalizado',
+    );
+    expect(JSON.stringify(commands())).not.toContain('privado');
+  });
+
   it('accepts only known campaign labels from a marketing link', async () => {
     const { analytics, router } = await setup();
     await router.navigateByUrl(

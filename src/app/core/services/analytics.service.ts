@@ -107,12 +107,16 @@ export class AnalyticsService {
         ad_personalization: 'denied',
         ad_user_data: 'denied',
       });
-      this.tag('js', new Date());
-      this.tag('config', this.id, {
+      const settings = {
         send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
-      });
+      };
+      // A inicialização da tag pode gerar uma visualização antes de processar
+      // o config. Desative também no escopo global, antes do primeiro comando js.
+      this.tag('set', settings);
+      this.tag('js', new Date());
+      this.tag('config', this.id, settings);
       const script = this.doc.createElement('script');
       script.async = true;
       script.referrerPolicy = 'origin';
