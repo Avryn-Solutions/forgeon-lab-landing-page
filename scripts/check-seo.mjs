@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { JSDOM } from 'jsdom';
 
@@ -88,7 +88,11 @@ for (const route of routes) {
   for (const anchor of document.querySelectorAll('a[href]')) {
     if (anchor.origin !== origin) continue;
     if (/^#!?\//.test(anchor.hash)) fail('rota com fragmento: ' + anchor.href);
-    if (routes.includes(anchor.pathname)) targets.add(anchor.pathname);
+    if (routes.includes(anchor.pathname)) {
+      targets.add(anchor.pathname);
+    } else if (!existsSync(join(dist, 'browser', anchor.pathname))) {
+      fail('link interno sem destino: ' + anchor.href);
+    }
   }
   links.set(route, targets);
 }

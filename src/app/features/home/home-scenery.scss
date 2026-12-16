@@ -169,8 +169,10 @@ g:nth-child(3n) > .spark {
   transform-origin: 180px 63px;
   animation: flash 4.5s 1s infinite both;
 }
-.portal {
-  animation: portal-in 0.82s var(--ease-out) both;
+@media (min-width: 741px) {
+  .portal {
+    animation: portal-in 0.82s var(--ease-out) both;
+  }
 }
 .flourish {
   animation: spark-in 0.55s 0.55s var(--ease-out) both;
