@@ -5,8 +5,30 @@ import { describe, expect, it } from 'vitest';
 import { routes } from '../../app.routes';
 import { SeoService } from './seo.service';
 import { Quote } from '../../features/quote/quote';
+import { Product } from '../../features/product/product';
 
 describe('SEO during browser navigation', () => {
+  it.each([
+    ['24', 24],
+    ['-2', 1],
+    ['1.2', 1],
+    ['1000', 1],
+  ] as const)(
+    'opens an estimate for quantity %s with a clean product canonical',
+    async (value, count) => {
+      TestBed.configureTestingModule({
+        providers: [provideRouter(routes), { provide: TitleStrategy, useClass: SeoService }],
+      });
+      const router = await RouterTestingHarness.create();
+      const path = '/produto/chaveiro-personalizado';
+      const product = await router.navigateByUrl(path + '?quantidade=' + value, Product);
+      expect(product.quantity()).toBe(count);
+      expect(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe(
+        'https://forgeonlab.com.br' + path,
+      );
+    },
+  );
+
   it('canonicalizes prefilled quotes and restores indexing after leaving the cart', async () => {
     TestBed.configureTestingModule({
       providers: [provideRouter(routes), { provide: TitleStrategy, useClass: SeoService }],
@@ -24,7 +46,7 @@ describe('SEO during browser navigation', () => {
     expect(meta('robots')).toContain('noindex');
     await router.navigateByUrl('/impressao-3d');
     expect(meta('robots')).toBe('index, follow');
-    expect(document.title).toContain('impressão 3D');
+    expect(document.title).toMatch(/impressão 3d/i);
     expect(canonical()).toBe('https://forgeonlab.com.br/impressao-3d');
     expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
     expect(document.querySelector<HTMLMetaElement>('meta[property="og:title"]')?.content).toBe(

@@ -1,45 +1,46 @@
 @use '../feature' as *;
 @include intro('pingy');
 
-.portfolio-content {
+.project {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
   padding-bottom: clamp(2.5rem, 5vw, 5rem);
 
+  h2 {
+    max-width: 15em;
+    margin: 0;
+    font-size: clamp(1.9rem, 3.8vw, 3rem);
+    line-height: 1.05;
+  }
   p {
-    max-width: 30rem;
-    margin: 0.9rem 0 0;
+    max-width: 32rem;
+    margin: 0;
     color: #594b70;
     line-height: 1.6;
+  }
+  p + p {
+    margin-top: 0.9rem;
   }
   strong {
     color: var(--forgeon-purple-dark);
   }
-}
-
-.section-topline h2,
-.portfolio-details h3 {
-  margin: 0;
-  font-size: clamp(1.9rem, 3.8vw, 3rem);
-  line-height: 1.05;
-}
-
-.portfolio-gallery {
-  display: grid;
-  gap: 2rem;
-
+  .button-secondary {
+    margin-top: 1.5rem;
+  }
   app-media-carousel {
     width: min(100%, 28rem);
     margin-inline: auto;
   }
 }
 
-.portfolio-details {
-  h3 {
-    font-size: clamp(1.6rem, 2.9vw, 2.35rem);
-  }
-  .button-secondary {
-    margin-top: 1.5rem;
+.keychains {
+  padding-top: clamp(2.5rem, 5vw, 5rem);
+  border-top: 1px solid #e4d9f7;
+
+  .text-link {
+    margin-top: 0.75rem;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
   }
 }
 
@@ -49,33 +50,31 @@
   gap: 1.5rem;
   align-items: center;
 
+  p a {
+    color: white;
+    font-weight: 850;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
   .button-primary {
     justify-self: start;
   }
 }
 
 @media (min-width: 760px) {
-  .portfolio-content {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  .project {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(2rem, 6vw, 5rem);
     align-items: start;
   }
 
-  .section-topline {
+  .pet-heading {
     grid-area: 1 / 2;
     align-self: end;
   }
-  .portfolio-gallery {
-    display: contents;
-    app-media-carousel {
-      grid-area: 1 / 1 / span 2;
-    }
-  }
-
-  .portfolio-details {
-    grid-area: 2 / 2;
-    padding-top: 1.5rem;
-    border-top: 1px solid #e4d9f7;
+  .pets app-media-carousel {
+    grid-area: 1 / 1 / span 2;
   }
   .portfolio-invite {
     grid-template-columns: 1fr auto;

@@ -5,19 +5,19 @@ import { CatalogService } from './core/services/catalog.service';
 export const routes: Routes = [
   {
     path: '',
-    title: 'Impressão 3D personalizada em São Paulo | ForgeonLab',
+    title: 'Impressão 3D personalizada em Jandira, SP | ForgeonLab',
     data: {
       description:
-        'Chaveiros, miniaturas de pets e brindes em 3D feitos sob encomenda. Envie uma foto, um desenho ou um arquivo. De São Paulo para todo o Brasil.',
+        'Chaveiros, miniaturas de pets e brindes em 3D sob encomenda. Produção em Jandira, SP, atendimento online e envio para todo o Brasil.',
     },
     loadComponent: () => import('./features/home/home').then((m) => m.Home),
   },
   {
     path: 'impressao-3d',
-    title: 'Como encomendar uma impressão 3D | Guia da ForgeonLab',
+    title: 'Impressão 3D – como funciona, preços e exemplos | ForgeonLab',
     data: {
       description:
-        'Saiba como pedir uma peça impressa em 3D com uma foto, um desenho ou um arquivo STL. Veja exemplos e o que influencia o orçamento.',
+        'Veja um chaveiro ganhar forma camada por camada. Calcule o preço de chaveiros e miniaturas por quantidade e saiba como pedir uma impressão 3D.',
     },
     loadComponent: () => import('./features/printing/printing').then((m) => m.Printing),
   },
@@ -58,10 +58,10 @@ export const routes: Routes = [
   },
   {
     path: 'portfolio',
-    title: 'Miniaturas de pets em 3D | Portfólio da ForgeonLab',
+    title: 'Miniaturas de pets e chaveiros em 3D | Portfólio da ForgeonLab',
     data: {
       description:
-        'Conheça Vida Loka e Boomer, duas miniaturas de cachorro feitas pela ForgeonLab. Veja as fotos e o vídeo das peças com bases personalizadas.',
+        'Veja as miniaturas de Vida Loka e Boomer e descubra como os mascotes de quatro equipes viraram chaveiros personalizados em 3D.',
     },
     loadComponent: () => import('./features/portfolio/portfolio').then((m) => m.Portfolio),
   },
@@ -70,7 +70,7 @@ export const routes: Routes = [
     title: 'Sobre a ForgeonLab | Estúdio de impressão 3D',
     data: {
       description:
-        'Conheça o trabalho da ForgeonLab, da escolha dos detalhes com você à produção e ao envio de peças personalizadas de São Paulo para todo o Brasil.',
+        'Conheça a ForgeonLab, estúdio de modelagem e impressão 3D em Jandira, na Grande São Paulo. Atendemos online e enviamos para todo o Brasil.',
     },
     loadComponent: () => import('./features/about/about').then((m) => m.About),
   },

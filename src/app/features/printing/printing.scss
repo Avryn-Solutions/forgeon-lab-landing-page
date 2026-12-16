@@ -1,7 +1,30 @@
 @use '../feature' as *;
-@include intro('guaru');
+@include intro;
 
-.feature-intro .button-primary,
+.feature-intro {
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2rem, 5vw, 5rem);
+  h1 {
+    font-size: clamp(2.5rem, 5.45vw, 4.8rem);
+  }
+}
+.guide-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+.prices {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
+  scroll-margin-top: 1rem;
+  padding-block: clamp(2rem, 4vw, 4rem);
+  border-top: 1px solid #e6d9f5;
+}
 .invitation .button-primary {
   margin-top: 1.5rem;
 }
@@ -63,9 +86,6 @@ blockquote {
   padding-left: 1.25rem;
   font-weight: 800;
 }
-.details h3 {
-  margin-top: 2rem;
-}
 .details p:first-child {
   margin-top: 0;
 }
@@ -82,10 +102,19 @@ footer p {
   margin-top: 0.35rem;
 }
 @media (min-width: 760px) {
+  .feature-intro {
+    grid-template-columns: 1.1fr 1fr;
+  }
   .references,
   .example,
   .details {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: clamp(3rem, 7vw, 7rem);
+  }
+}
+@media (min-width: 900px) {
+  .prices {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
   }
 }

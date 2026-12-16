@@ -1,0 +1,69 @@
+:host {
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+figure {
+  margin: 0 auto;
+  width: min(100%, 30rem);
+}
+svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 0.75rem;
+  flex-wrap: wrap;
+  font-weight: 800;
+  color: #594b70;
+  font-size: 0.94rem;
+  margin-top: 1rem;
+}
+label {
+  font-weight: 950;
+  color: var(--forgeon-purple-dark);
+  font-variant-numeric: tabular-nums;
+}
+input {
+  margin: 0.4rem 0;
+  display: block;
+  width: 100%;
+  height: 44px;
+  accent-color: var(--forgeon-purple-dark);
+  cursor: pointer;
+}
+small {
+  display: block;
+  font-size: 0.85rem;
+  text-align: center;
+  color: #67567c;
+}
+.sparkles {
+  opacity: 0;
+  transform-origin: 50% 60%;
+  transform: scale(0.82);
+  transition:
+    opacity 0.22s,
+    transform 0.38s var(--ease-out);
+}
+.done {
+  opacity: 1;
+  transform: scale(1);
+}
+@container (max-width: 410px) {
+  figcaption {
+    display: grid;
+    gap: 0;
+    justify-items: center;
+    justify-content: center;
+    margin-top: 0.25rem;
+  }
+  svg {
+    max-width: 320px;
+    margin: auto;
+  }
+}

@@ -1,0 +1,99 @@
+<figure>
+  <svg viewBox="0 0 440 264" role="img" aria-labelledby="simulation-title">
+    <title id="simulation-title">
+      Simulação de um chaveiro de estrela em dez camadas ilustrativas. {{ stage() }}.
+    </title>
+    <defs>
+      <pattern id="bed" width="40" height="24" patternUnits="userSpaceOnUse">
+        <path d="M0 0 40 24M40 0 0 24" stroke="#dfccfb" fill="none" />
+      </pattern>
+      <linearGradient id="purple" x1="0" y1="1" x2=".7" y2="0">
+        <stop stop-color="#6511bc" />
+        <stop offset="1" stop-color="#a56bff" />
+      </linearGradient>
+      <linearGradient id="gold-star" x2=".6" y2="1">
+        <stop stop-color="#fff6a3" />
+        <stop offset=".55" stop-color="#ffdf38" />
+        <stop offset="1" stop-color="#ffb116" />
+      </linearGradient>
+      <path
+        id="tag"
+        fill-rule="evenodd"
+        d="M-80-38A116 116 0 1 1-80 38L-105 35A35 35 0 0 1-105-35Z M-89 0a14 14 0 1 0-28 0a14 14 0 1 0 28 0Z"
+      />
+      <path
+        id="raised-star"
+        d="M14-75Q22-94 35-76L55-44Q59-39 66-38L105-32Q123-28 110-13L81 16Q76 21 77 27L83 65Q86 86 68 76L32 58Q26 55 20 58L-15 76Q-34 86-30 64L-24 26Q-23 20-28 15L-57-13Q-70-29-52-32L-14-38Q-6-39-3-45Z"
+      />
+    </defs>
+    <path
+      d="M18 128 192 24Q216 10 240 24L420 132Q443 146 420 160L247 260Q226 269 201 257L18 151Q-1 140 18 128"
+      fill="url(#bed)"
+    />
+    <ellipse cx="235" cy="164" rx="151" ry="80" fill="#6931ae" opacity=".13" />
+    @for (n of base; track n) {
+      @if (n <= layer()) {
+        <g [attr.transform]="'translate(218 ' + (157 - n * 6) + ') scale(1.14 .71) rotate(-16)'">
+          <use
+            href="#tag"
+            [attr.fill]="n === layer() || n === 6 ? 'url(#purple)' : '#6020b6'"
+            stroke="#521590"
+            stroke-width="1.6"
+          />
+          @if (n === layer() || n === 6) {
+            <path
+              d="M-74-47 A108 108 0 0 1 95-82"
+              stroke="#d6b7ff"
+              fill="none"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          }
+        </g>
+      }
+    }
+    @for (n of star; track n) {
+      @if (n <= layer()) {
+        <g [attr.transform]="'translate(218 ' + (157 - n * 6) + ') scale(1.14 .71) rotate(-16)'">
+          <use
+            href="#raised-star"
+            [attr.fill]="n === layer() ? 'url(#gold-star)' : '#ff9914'"
+            stroke="#db7013"
+            stroke-width="1.75"
+          />
+          @if (n === 10) {
+            <path
+              d="M-45-24-8-30Q0-31 5-40L22-72"
+              stroke="#fff8b5"
+              stroke-width="5"
+              fill="none"
+              stroke-linecap="round"
+            />
+          }
+        </g>
+      }
+    }
+    <g fill="#883bea" class="sparkles" [class.done]="layer() === 10">
+      <path d="M381 40q3 22 21 24-18 3-21 24-3-21-21-24 18-2 21-24" />
+      <path d="M73 41q2 15 14 17-12 2-14 17-2-15-14-17 12-2 14-17" fill="#ffba18" />
+      <path d="M394 100q2 10 10 11-8 2-10 11-2-9-10-11 8-1 10-11" />
+    </g>
+  </svg>
+  <figcaption>
+    <label for="layers">Camada {{ layer() }} de 10</label>
+    <span>{{ stage() }}</span>
+  </figcaption>
+  <input
+    id="layers"
+    type="range"
+    #layers
+    min="1"
+    max="10"
+    step="1"
+    [value]="layer()"
+    [attr.aria-valuetext]="layer() + ' de 10. ' + stage()"
+    aria-describedby="layer-help"
+    (input)="layer.set(layers.valueAsNumber)"
+  />
+  <small id="layer-help">Deslize para ver a peça crescer. Simulação em escala ampliada.</small>
+</figure>

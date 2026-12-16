@@ -20,7 +20,10 @@ export class Product {
   private readonly cart = inject(CartService);
   private readonly whatsApp = inject(WhatsAppService);
   readonly product = this.catalog.getProductBySlug(this.route.snapshot.paramMap.get('slug') ?? '');
-  readonly quantity = signal(1);
+  private readonly requestedQuantity = this.route.snapshot.queryParamMap.get('quantidade') ?? '';
+  readonly quantity = signal(
+    /^[1-9]\d{0,2}$/.test(this.requestedQuantity) ? Number(this.requestedQuantity) : 1,
+  );
   readonly selectedOptions = signal<Record<string, string>>({});
   readonly notes = signal('');
   readonly added = signal(false);

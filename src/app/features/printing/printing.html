@@ -1,24 +1,56 @@
 <article class="feature-page">
   <div class="feature-shell">
     <header class="feature-intro">
-      <span class="eyebrow">Guia da ForgeonLab</span>
-      <h1>Como encomendar uma impressão 3D?</h1>
-      <p>
-        Você pode começar com uma foto do seu pet, a arte de um chaveiro ou um modelo pronto para
-        imprimir. Veja o que enviar em cada caso para a gente calcular o orçamento.
-      </p>
-      <a class="button-primary" routerLink="/orcamento"
-        >Pedir orçamento
-        <svg class="icon arrow" aria-hidden="true"><use href="/icons.svg#arrow" /></svg
-      ></a>
+      <div>
+        <span class="eyebrow">Guia da ForgeonLab</span>
+        <h1>Como funciona a impressão 3D?</h1>
+        <p>
+          Na impressão 3D, uma máquina cria um objeto físico camada por camada a partir de um modelo
+          digital. Um programa chamado fatiador divide esse modelo em cortes finos e gera as
+          instruções para a impressora.
+        </p>
+        <p>
+          Veja o chaveiro de estrela. A base já nasce com o furo para a argola. Nas últimas camadas,
+          só a estrela ganha altura. É assim que surge o relevo.
+        </p>
+        <div class="guide-actions">
+          <a class="button-primary" href="/impressao-3d#precos"
+            >Calcular preços <span aria-hidden="true">↓</span></a
+          >
+          <a class="text-link" routerLink="/orcamento"
+            >Pedir orçamento <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </div>
+      <app-layer-demo />
     </header>
+
+    <section class="prices" id="precos" aria-labelledby="price-title" tabindex="-1">
+      <div>
+        <h2 id="price-title">Quanto custa uma impressão 3D?</h2>
+        <p>
+          Escolha a quantidade para comparar os preços da <a routerLink="/loja">loja</a>. Cada linha
+          mostra uma opção de pedido, sem frete. O preço da miniatura é inicial e varia com o
+          tamanho, a base e os detalhes.
+        </p>
+        <p>
+          Para um projeto exclusivo, avaliamos a modelagem, o material e o acabamento. Confirmamos o
+          valor antes da produção.
+        </p>
+        <a class="text-link" routerLink="/orcamento" [queryParams]="{ tipo: 'arquivo' }">
+          Orçar meu arquivo 3D <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <app-price-estimate />
+    </section>
 
     <section class="references">
       <div>
-        <h2>O que você já tem?</h2>
+        <h2>Como encomendar uma peça?</h2>
         <p>
-          Em todos os casos, diga a quantidade, o tamanho aproximado e quando precisa receber as
-          peças.
+          A modelagem dá forma digital à sua ideia. Se você só tem uma foto ou um desenho, a gente
+          começa por aí. Se o modelo já existe, conferimos se os detalhes funcionam no tamanho que
+          você quer.
         </p>
       </div>
       <div>
@@ -72,36 +104,27 @@
         <span class="eyebrow">Peça produzida</span>
         <h2>Da foto à miniatura do Vida Loka</h2>
         <p>
-          Na foto da peça, repare no colete e na gravata. Para pedir algo parecido, você pode
-          escrever assim no orçamento.
+          Uma foto de frente mostra a gravata do Vida Loka. Mas até onde vai o colete azul nas
+          costas? Por isso, fotos de vários ângulos ajudam na modelagem. Uma descrição como esta
+          também orienta a escolha dos detalhes.
         </p>
         <blockquote>
           “Quero uma miniatura de 10 cm do meu cachorro sentado, com o colete azul e a gravata
           vermelha. Queria o nome dele em letras brancas na base preta.”
         </blockquote>
         <a class="text-link" routerLink="/portfolio"
-          >Ver mais fotos e o vídeo do Boomer <span aria-hidden="true">→</span></a
+          >Conhecer os projetos da ForgeonLab <span aria-hidden="true">→</span></a
         >
       </div>
     </section>
 
     <section class="details">
-      <h2>Quanto custa imprimir em 3D?</h2>
+      <h2>Como combinar a entrega?</h2>
       <div>
         <p>
-          O valor depende da modelagem, do tamanho, da quantidade de material e do acabamento. Uma
-          miniatura feita a partir de fotos precisa de um modelo digital. Se você já tem o arquivo,
-          avaliamos se ele pode ser impresso no tamanho desejado.
-        </p>
-        <p>
-          Para comparar opções, veja os valores de referência na <a routerLink="/loja">loja</a>. No
-          orçamento, confirme se o valor inclui a modelagem, a base e as variações de cor ou nome.
-        </p>
-        <h3>Como combinar a entrega?</h3>
-        <p>
-          Enviamos de São Paulo para todo o Brasil. Informe o CEP e, se for um presente ou evento, a
-          data em que precisa ter a peça em mãos. Combinamos o prazo de produção e o frete antes da
-          confirmação.
+          Produzimos em Jandira (SP) e enviamos para todo o Brasil pelos Correios ou por
+          transportadora. Informe o CEP no WhatsApp e, se for um presente ou evento, a data em que
+          precisa ter a peça em mãos. Combinamos o prazo de produção e o frete antes da confirmação.
         </p>
       </div>
     </section>
@@ -118,7 +141,7 @@
       <a routerLink="/sobre" rel="author">Equipe ForgeonLab</a>
       <p>
         Trabalhamos com modelagem e impressão 3D de miniaturas, chaveiros e brindes personalizados
-        em São Paulo.
+        em Jandira, na Grande São Paulo. Nosso atendimento é online.
       </p>
     </footer>
   </div>

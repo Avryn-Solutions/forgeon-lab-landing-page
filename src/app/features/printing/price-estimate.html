@@ -1,0 +1,58 @@
+@let count = quantity();
+<div class="quantity-row">
+  <label for="estimate-quantity">Quantidade</label>
+  <div class="stepper">
+    <button
+      type="button"
+      aria-label="Diminuir quantidade"
+      [disabled]="count === null || count <= 1"
+      (click)="step(-1)"
+    >
+      −
+    </button>
+    <input
+      #field
+      id="estimate-quantity"
+      type="number"
+      inputmode="numeric"
+      min="1"
+      max="999"
+      step="1"
+      required
+      [value]="input()"
+      [attr.aria-invalid]="count === null"
+      [attr.aria-describedby]="count === null ? 'estimate-error' : null"
+      (input)="input.set(field.value)"
+    />
+    <button
+      type="button"
+      aria-label="Aumentar quantidade"
+      [disabled]="count === 999"
+      (click)="step(1)"
+    >
+      +
+    </button>
+  </div>
+</div>
+@if (count === null) {
+  <p id="estimate-error" role="alert">Digite um número inteiro de 1 a 999.</p>
+}
+<ul aria-label="Estimativa por produto" aria-live="polite" aria-atomic="true">
+  @for (item of products; track item.id) {
+    @let startingAt = item.priceType === 'STARTING_AT';
+    <li>
+      <a
+        [routerLink]="['/produto', item.slug]"
+        [queryParams]="count !== null && count > 1 ? { quantidade: count } : null"
+        >{{ item.name }} <span aria-hidden="true">→</span></a
+      >
+      <span class="unit"
+        >{{ startingAt ? 'A partir de ' : '' }}{{ item.price | currency: 'BRL' }} por unidade</span
+      >
+      <div class="total">
+        {{ startingAt ? 'Total a partir de' : 'Total estimado' }}
+        <strong>{{ count === null ? '—' : (item.price * count | currency: 'BRL') }}</strong>
+      </div>
+    </li>
+  }
+</ul>

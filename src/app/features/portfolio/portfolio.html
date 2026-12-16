@@ -1,29 +1,76 @@
 <div class="feature-page portfolio-page">
-  <section class="feature-shell feature-intro portfolio-intro">
-    <span class="eyebrow">Peças produzidas / ForgeonLab</span>
-    <h1>Pets em miniatura, impressos em 3D.</h1>
-    <p>Vida Loka e Boomer já viraram miniaturas. Aqui você encontra fotos e um vídeo das peças, com seus detalhes, cores e bases personalizadas.</p>
+  <header class="feature-shell feature-intro">
+    <span class="eyebrow">Portfólio da ForgeonLab</span>
+    <h1>Miniaturas e chaveiros em 3D</h1>
+    <p>
+      Da gravata de Vida Loka à lupa de um robô, veja de perto os detalhes que reproduzimos nestas
+      peças sob encomenda.
+    </p>
+  </header>
+
+  <section class="feature-shell project pets" aria-labelledby="pets-heading">
+    <div class="pet-heading">
+      <span class="eyebrow">Miniaturas de pets</span>
+      <h2 id="pets-heading">Vida Loka e Boomer</h2>
+    </div>
+    @if (pet; as product) {
+      <app-media-carousel [product]="product" />
+    }
+    <div>
+      <p>
+        No vídeo, dá para ver a textura do pelo de <strong>Boomer</strong> de frente e de lado. Na
+        foto de <strong>Vida Loka</strong>, repare na gravata vermelha sobre o colete azul.
+      </p>
+      <p>Cada miniatura tem uma base preta com o nome do cachorro.</p>
+      <a class="button-secondary" routerLink="/produto/pet-personalizado">
+        Criar a miniatura do meu pet
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow" /></svg>
+      </a>
+    </div>
   </section>
 
-  <section class="feature-shell portfolio-content" aria-labelledby="portfolio-heading">
-    <div class="section-topline">
-      <div><span class="eyebrow">Pets em miniatura</span><h2 id="portfolio-heading">Dois companheiros,<br>cada um do seu jeito.</h2></div>
-      <p>O nome na base, a expressão e os detalhes de cada cachorrinho ajudam a tornar a lembrança pessoal.</p>
+  <section class="feature-shell project keychains" aria-labelledby="keychains-heading">
+    <div>
+      <span class="eyebrow">Chaveiros personalizados</span>
+      <h2 id="keychains-heading">Um mascote para cada equipe</h2>
+      <a
+        class="text-link"
+        href="https://www.instagram.com/reel/DhA7kcXkq_m/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#play" /></svg>
+        Ver o vídeo no Instagram <span aria-hidden="true">↗</span>
+      </a>
     </div>
-    <div class="portfolio-gallery">
-      @if (pet; as product) { <app-media-carousel [product]="product" /> }
-      <div class="portfolio-details">
-        <span class="eyebrow">Para ver de pertinho</span>
-        <h3>Uma lembrança com o jeitinho de cada um.</h3>
-        <p><strong>Boomer</strong> abre a galeria em movimento, para você conhecer a expressão, a textura do pelo e a base com seu nome.</p>
-        <p><strong>Vida Loka</strong> aparece com colete azul e gravata vermelha. Nas fotos, você pode olhar com calma os detalhes das duas peças.</p>
-        <a class="button-secondary" routerLink="/produto/pet-personalizado">Conhecer os pets personalizados <span aria-hidden="true">↗</span></a>
-      </div>
+    <div>
+      <p>
+        O cliente enviou pelo direct do Instagram as artes de quatro equipes. Transformamos cada
+        mascote em um chaveiro impresso em 3D.
+      </p>
+      <p>
+        Consegue encontrar o <strong>bug</strong>? Mantivemos esse detalhe do desenho original na
+        lupa do robô.
+      </p>
+      <a class="button-secondary" routerLink="/orcamento" [queryParams]="{ tipo: 'brinde' }">
+        Orçar chaveiros para a equipe
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow" /></svg>
+      </a>
     </div>
   </section>
 
   <section class="feature-shell portfolio-invite">
-    <div><span class="eyebrow">Uma lembrança só sua</span><h2>Seu pet também pode ganhar uma miniatura.</h2><p>Envie algumas fotos e conte os detalhes que você gostaria de guardar. Conversamos sobre a peça, o orçamento e a entrega para qualquer lugar do Brasil.</p></div>
-    <a class="button-primary" routerLink="/orcamento">Conte sobre o seu pet <span aria-hidden="true">↗</span></a>
+    <div>
+      <h2>O que você quer reproduzir em 3D?</h2>
+      <p>
+        Separe as fotos do seu pet ou a arte do seu mascote. Nosso
+        <a routerLink="/impressao-3d">guia de impressão 3D</a> mostra quais referências enviar e
+        como indicar o tamanho da peça.
+      </p>
+    </div>
+    <a class="button-primary" routerLink="/orcamento">
+      Pedir orçamento
+      <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow" /></svg>
+    </a>
   </section>
 </div>
